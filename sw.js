@@ -1,8 +1,9 @@
-const CACHE_NAME = 'omega-suite-v3'; // Bump version to force update
+const CACHE_NAME = 'omega-suite-v8'; // Bump version to force update
 const ASSETS = [
   './',
   './index.html',
   './png%20fichier.html',
+  './png-manuel.html',
   './pixelart.html',
   './games.html',
   './64.html',
