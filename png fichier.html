@@ -3,7 +3,11 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Studio PNG">
+    <meta name="theme-color" id="themeColorMeta" content="#09090b">
     <title>Studio PNG - Suppression de fond automatique</title>
     <meta name="description"
         content="Supprimez automatiquement le fond de vos images en un instant. Export PNG transparent haute qualité et accès direct à l'éditeur manuel complet.">
@@ -73,12 +77,14 @@
                 radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.14), transparent 32%);
             background-attachment: fixed;
             color: var(--text);
-            padding: 16px 20px;
+            padding: max(14px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
             display: flex;
             flex-direction: column;
             align-items: center;
             height: 100vh;
+            height: 100dvh;
             overflow: hidden;
+            overscroll-behavior: none;
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
@@ -975,7 +981,7 @@
         /* TOAST */
         #toastContainer {
             position: fixed;
-            top: 22px;
+            top: max(16px, env(safe-area-inset-top));
             left: 50%;
             transform: translateX(-50%);
             z-index: 6000;
@@ -998,31 +1004,173 @@
             backdrop-filter: blur(10px);
         }
 
+        .stage,
+        .compare-container,
+        .compare-container canvas,
+        .split-handle {
+            touch-action: none;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+        }
+
+        .thumbnail-strip {
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @media (hover: none) {
+            .thumb-remove {
+                opacity: 1 !important;
+                width: 21px;
+                height: 21px;
+                font-size: 0.85rem;
+            }
+
+            .btn:not(:disabled):hover,
+            .mode-switch-btn:hover,
+            .icon-pill-btn:hover {
+                transform: none;
+            }
+        }
+
         @media (max-width: 820px) {
             body {
                 height: auto;
-                min-height: 100vh;
-                overflow: auto;
-                padding: 12px;
+                min-height: 100dvh;
+                overflow-y: auto;
+                overflow-x: hidden;
+                -webkit-overflow-scrolling: touch;
+                padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
             }
 
             .app-container {
                 height: auto;
+                gap: 10px;
+            }
+
+            .empty-state {
+                padding: 40px 22px;
+                border-radius: 22px;
+            }
+
+            .empty-state h1 {
+                font-size: 1.38rem;
+            }
+
+            .empty-state p {
+                font-size: 0.9rem;
+            }
+
+            .empty-cta {
+                width: 100%;
+                justify-content: center;
+                min-height: 46px;
             }
 
             .stage {
-                min-height: 320px;
-                height: 52vh;
+                min-height: 300px;
+                height: 50dvh;
+                padding: 12px;
+                border-radius: 18px;
+            }
+
+            .stage-bg-controls {
+                bottom: 10px;
+                left: 10px;
+                padding: 5px 7px;
+                gap: 5px;
+            }
+
+            .bg-swatch {
+                width: 24px;
+                height: 24px;
+            }
+
+            .stage-right-controls {
+                bottom: 10px;
+                right: 10px;
+                gap: 6px;
+            }
+
+            .floating-pill-btn {
+                height: 38px;
+                padding: 0 12px;
+                font-size: 0.78rem;
             }
 
             .action-bar {
                 flex-direction: column;
                 align-items: stretch;
+                gap: 12px;
+                padding: 12px;
+                border-radius: 16px;
             }
 
-            .controls-left,
-            .actions-right {
+            .controls-left {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 11px;
+            }
+
+            .engine-segment {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                width: 100%;
+            }
+
+            .seg-btn {
+                min-height: 38px;
+                font-size: 0.84rem;
+            }
+
+            .inline-slider {
+                width: 100%;
                 justify-content: space-between;
+            }
+
+            .inline-slider input[type="range"] {
+                flex: 1;
+                width: auto;
+                height: 6px;
+            }
+
+            .inline-slider input[type="range"]::-webkit-slider-thumb {
+                width: 22px;
+                height: 22px;
+            }
+
+            .inline-check {
+                min-height: 32px;
+                font-size: 0.85rem;
+            }
+
+            .inline-check input {
+                width: 18px;
+                height: 18px;
+            }
+
+            .actions-right {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .actions-right .btn {
+                width: 100%;
+                min-height: 44px;
+                padding: 0 12px;
+                font-size: 0.84rem;
+            }
+
+            #btnDownload {
+                grid-column: 1 / -1;
+                min-height: 48px;
+                font-size: 0.94rem;
+                order: -1;
+            }
+
+            #btnZip {
+                grid-column: 1 / -1;
             }
 
             .image-meta {
@@ -1030,17 +1178,38 @@
             }
 
             .brand-title {
-                font-size: 1.2rem;
+                font-size: 1.18rem;
+            }
+
+            .thumbnail-strip {
+                height: 76px;
+                padding: 8px;
+                border-radius: 14px;
+            }
+
+            .thumb-item,
+            .thumb-add {
+                width: 56px;
+                height: 56px;
+            }
+
+            select,
+            input[type="number"] {
+                font-size: 16px;
             }
         }
 
-        @media (max-width: 520px) {
+        @media (max-width: 395px) {
             .mode-switch-btn span {
                 display: none;
             }
 
             .mode-switch-btn {
                 padding: 0 11px;
+            }
+
+            .brand-title {
+                font-size: 1.05rem;
             }
         }
     </style>
@@ -1402,6 +1571,8 @@
             else document.body.removeAttribute('data-theme');
             const svg = document.getElementById('themeIconSvg');
             if (svg) svg.innerHTML = isLight ? SUN_SVG : MOON_SVG;
+            const metaColor = document.getElementById('themeColorMeta');
+            if (metaColor) metaColor.setAttribute('content', isLight ? '#e0e7ff' : '#09090b');
             const icon = document.getElementById('appIcon');
             const manifest = document.getElementById('appManifest');
             if (icon) icon.href = `icon-${isLight ? 'light' : 'dark'}.png`;
@@ -2776,11 +2947,28 @@
                 if (e.dataTransfer && e.dataTransfer.files.length > 0) handleFiles(e.dataTransfer.files);
             });
 
-            // Split slider dragging + Zoom/Pan when zoomed in
+            // Split slider + Mouse/Touch Zoom, Pan, Pinch-to-Zoom & Double-Tap
             const stage = document.getElementById('stage');
             let draggingSplit = false;
             let panningStage = false;
             let panStartX = 0, panStartY = 0;
+            let pinchActive = false;
+            let pinchStartDist = 0, pinchStartZoom = 1;
+            let pinchStartMidX = 0, pinchStartMidY = 0;
+            let pinchStartPanX = 0, pinchStartPanY = 0;
+            let lastTapTime = 0;
+
+            const clampZoom = (z) => {
+                if (z <= 1.02) {
+                    panX = 0;
+                    panY = 0;
+                    return 1;
+                }
+                return Math.min(8, z);
+            };
+
+            const getTouchDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+            const getTouchMid = (t1, t2) => ({ x: (t1.clientX + t2.clientX) / 2, y: (t1.clientY + t2.clientY) / 2 });
 
             const updateSplitFromClientX = (clientX) => {
                 const rect = compareBox.getBoundingClientRect();
@@ -2795,11 +2983,6 @@
                 e.preventDefault();
                 e.stopPropagation();
             });
-            splitHandle.addEventListener('touchstart', (e) => {
-                if (!isComparing) return;
-                draggingSplit = true;
-                e.preventDefault();
-            }, { passive: false });
             compareBox.addEventListener('mousedown', (e) => {
                 if (isComparing && e.button === 0) {
                     draggingSplit = true;
@@ -2824,17 +3007,117 @@
                     e.preventDefault();
                 }
             });
+
+            // Touch gestures (iPhone Safari): 1-finger split drag / pan / double-tap zoom, 2-finger pinch-to-zoom + pan
+            stage.addEventListener('touchstart', (e) => {
+                if (e.target.closest('.stage-bg-controls') || e.target.closest('.stage-right-controls')) return;
+                if (!getActiveItem()) return;
+
+                if (e.touches.length === 2) {
+                    e.preventDefault();
+                    draggingSplit = false;
+                    panningStage = false;
+                    pinchActive = true;
+                    pinchStartDist = Math.max(10, getTouchDist(e.touches[0], e.touches[1]));
+                    pinchStartZoom = zoomLevel;
+                    const mid = getTouchMid(e.touches[0], e.touches[1]);
+                    pinchStartMidX = mid.x;
+                    pinchStartMidY = mid.y;
+                    pinchStartPanX = panX;
+                    pinchStartPanY = panY;
+                    return;
+                }
+
+                if (e.touches.length === 1) {
+                    const touch = e.touches[0];
+                    const onCompare = !!e.target.closest('.compare-container') || !!e.target.closest('.split-handle');
+
+                    if (isComparing && onCompare) {
+                        e.preventDefault();
+                        draggingSplit = true;
+                        updateSplitFromClientX(touch.clientX);
+                        return;
+                    }
+
+                    // Double-tap to toggle zoom when not dragging compare slider
+                    const now = Date.now();
+                    if (onCompare && !isComparing && (now - lastTapTime) < 280) {
+                        e.preventDefault();
+                        lastTapTime = 0;
+                        if (zoomLevel > 1.05) {
+                            resetZoom();
+                        } else {
+                            const rect = stage.getBoundingClientRect();
+                            zoomLevel = 2.4;
+                            const mx = touch.clientX - rect.left - rect.width / 2;
+                            const my = touch.clientY - rect.top - rect.height / 2;
+                            panX = -mx * 0.85;
+                            panY = -my * 0.85;
+                            applyZoomTransform();
+                        }
+                        return;
+                    }
+                    lastTapTime = now;
+
+                    if (zoomLevel > 1.01) {
+                        e.preventDefault();
+                        panningStage = true;
+                        panStartX = touch.clientX;
+                        panStartY = touch.clientY;
+                    }
+                }
+            }, { passive: false });
+
+            stage.addEventListener('touchmove', (e) => {
+                if (pinchActive && e.touches.length === 2) {
+                    e.preventDefault();
+                    const dist = getTouchDist(e.touches[0], e.touches[1]);
+                    const mid = getTouchMid(e.touches[0], e.touches[1]);
+                    const nextZoom = clampZoom(pinchStartZoom * (dist / pinchStartDist));
+                    if (nextZoom === 1) {
+                        zoomLevel = 1;
+                        panX = 0;
+                        panY = 0;
+                    } else {
+                        zoomLevel = nextZoom;
+                        panX = pinchStartPanX + (mid.x - pinchStartMidX);
+                        panY = pinchStartPanY + (mid.y - pinchStartMidY);
+                    }
+                    applyZoomTransform();
+                    return;
+                }
+                if (draggingSplit && e.touches.length === 1) {
+                    e.preventDefault();
+                    updateSplitFromClientX(e.touches[0].clientX);
+                    return;
+                }
+                if (panningStage && e.touches.length === 1) {
+                    e.preventDefault();
+                    panX += (e.touches[0].clientX - panStartX);
+                    panY += (e.touches[0].clientY - panStartY);
+                    panStartX = e.touches[0].clientX;
+                    panStartY = e.touches[0].clientY;
+                    applyZoomTransform();
+                }
+            }, { passive: false });
+
+            const endTouch = (e) => {
+                if (!e.touches || e.touches.length < 2) pinchActive = false;
+                if (!e.touches || e.touches.length === 0) {
+                    draggingSplit = false;
+                    panningStage = false;
+                }
+            };
+            stage.addEventListener('touchend', endTouch);
+            stage.addEventListener('touchcancel', endTouch);
+
             stage.addEventListener('wheel', (e) => {
                 if (!getActiveItem()) return;
                 e.preventDefault();
                 const oldZoom = zoomLevel;
                 const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
-                zoomLevel = Math.max(1, Math.min(8, zoomLevel * factor));
-                if (zoomLevel <= 1.01) {
-                    zoomLevel = 1;
-                    panX = 0;
-                    panY = 0;
-                } else {
+                zoomLevel = clampZoom(zoomLevel * factor);
+                if (zoomLevel > 1) {
                     const rect = stage.getBoundingClientRect();
                     const mx = e.clientX - rect.left - rect.width / 2;
                     const my = e.clientY - rect.top - rect.height / 2;
@@ -2855,9 +3138,6 @@
                     applyZoomTransform();
                 }
             });
-            window.addEventListener('touchmove', (e) => {
-                if (draggingSplit && e.touches[0]) updateSplitFromClientX(e.touches[0].clientX);
-            }, { passive: true });
             window.addEventListener('mouseup', () => {
                 draggingSplit = false;
                 if (panningStage) {
@@ -2865,7 +3145,6 @@
                     stage.classList.remove('panning');
                 }
             });
-            window.addEventListener('touchend', () => { draggingSplit = false; });
 
             window.addEventListener('keydown', (e) => {
                 const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';

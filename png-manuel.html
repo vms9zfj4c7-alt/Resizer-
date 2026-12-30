@@ -3,7 +3,11 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Studio PNG Pro">
+    <meta name="theme-color" id="themeColorMeta" content="#09090b">
     <title>Studio PNG Pro - Éditeur manuel</title>
     <meta name="description"
         content="Studio PNG Pro : éditeur manuel complet avec baguette magique, gomme, restauration, sélection, contour sticker, ombre portée et export par lot.">
@@ -79,12 +83,14 @@
                 radial-gradient(circle at 88% 82%, rgba(168, 85, 247, 0.14), transparent 30%);
             background-attachment: fixed;
             color: var(--text);
-            padding: 14px 18px;
+            padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
             display: flex;
             flex-direction: column;
             align-items: center;
             height: 100vh;
+            height: 100dvh;
             overflow: hidden;
+            overscroll-behavior: none;
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
@@ -1320,35 +1326,133 @@
             color: var(--text);
         }
 
+        .editor-stage,
+        #canvasDisplay,
+        #imageWrapper {
+            touch-action: none;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+        }
+
+        .thumbnail-strip {
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @media (hover: none) {
+            .thumb-remove {
+                opacity: 1 !important;
+                width: 21px;
+                height: 21px;
+                font-size: 0.85rem;
+            }
+
+            .marker {
+                width: 18px;
+                height: 18px;
+            }
+        }
+
         @media (max-width: 900px) {
             body {
                 height: auto;
-                min-height: 100vh;
-                overflow: auto;
-                padding: 10px;
+                min-height: 100dvh;
+                overflow-y: auto;
+                overflow-x: hidden;
+                -webkit-overflow-scrolling: touch;
+                padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
             }
 
             .app-container {
                 height: auto;
+                gap: 10px;
             }
 
             .editor-workspace {
                 flex-direction: column;
+                gap: 10px;
             }
 
             .editor-stage {
-                min-height: 360px;
-                height: 52vh;
+                min-height: 310px;
+                height: 48dvh;
+                border-radius: 16px;
+            }
+
+            .empty-state {
+                padding: 28px 20px;
+            }
+
+            .stage-bg-controls {
+                bottom: 10px;
+                left: 10px;
+                padding: 5px 7px;
+                gap: 5px;
+            }
+
+            .bg-swatch {
+                width: 22px;
+                height: 22px;
+            }
+
+            .zoom-controls {
+                bottom: 10px;
+                right: 10px;
+                padding: 4px 6px;
+                gap: 2px;
+            }
+
+            .zoom-btn {
+                min-width: 28px;
+                height: 30px;
+                padding: 0 5px;
             }
 
             .editor-sidebar {
                 width: 100%;
                 min-width: 0;
                 max-height: none;
+                border-radius: 16px;
+                padding: 11px;
             }
 
             .sidebar-scroll {
                 overflow-y: visible;
+            }
+
+            .tool-btn {
+                min-height: 52px;
+            }
+
+            .tab-btn {
+                min-height: 36px;
+            }
+
+            .action-icon-btn {
+                height: 42px;
+            }
+
+            .btn-action {
+                min-height: 44px;
+            }
+
+            input[type="range"]::-webkit-slider-thumb {
+                width: 22px;
+                height: 22px;
+            }
+
+            .checkbox-wrapper {
+                min-height: 40px;
+            }
+
+            .checkbox-wrapper input[type="checkbox"] {
+                width: 18px;
+                height: 18px;
+            }
+
+            select,
+            input[type="number"] {
+                font-size: 16px;
+                min-height: 40px;
             }
 
             .image-meta {
@@ -1356,11 +1460,11 @@
             }
 
             .brand-title {
-                font-size: 1.15rem;
+                font-size: 1.12rem;
             }
         }
 
-        @media (max-width: 520px) {
+        @media (max-width: 420px) {
             .mode-switch-btn span {
                 display: none;
             }
@@ -2341,6 +2445,8 @@
             }
             const svg = document.getElementById('themeIconSvg');
             if (svg) svg.innerHTML = isLight ? SUN_SVG : MOON_SVG;
+            const metaColor = document.getElementById('themeColorMeta');
+            if (metaColor) metaColor.setAttribute('content', isLight ? '#e0e7ff' : '#09090b');
             const icon = document.getElementById('appIcon');
             const manifest = document.getElementById('appManifest');
             if (icon) icon.href = `icon-${isLight ? 'light' : 'dark'}.png`;
@@ -4468,6 +4574,145 @@
                 e.preventDefault();
                 adjustZoom(e.deltaY < 0 ? 1 : -1, e.clientX, e.clientY);
             }, { passive: false });
+
+            // Full iPhone / Touch support: 1-finger tool drawing/tapping, 2-finger pinch-to-zoom + pan
+            let touchPinching = false;
+            let touchStartDist = 0, touchStartZoom = 1;
+            let touchStartMidX = 0, touchStartMidY = 0;
+            let touchStartPanX = 0, touchStartPanY = 0;
+            const getTouchDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+            const getTouchMid = (t1, t2) => ({ x: (t1.clientX + t2.clientX) / 2, y: (t1.clientY + t2.clientY) / 2 });
+
+            const cancelActiveTouchStroke = () => {
+                if (isDrawing && currentStroke && activeItem) {
+                    const idx = activeItem.strokes.indexOf(currentStroke);
+                    if (idx !== -1) activeItem.strokes.splice(idx, 1);
+                    if (activeItem.history.length && activeItem.history[activeItem.history.length - 1].ref === currentStroke) {
+                        activeItem.history.pop();
+                    }
+                    currentStroke = null;
+                    scheduleRender({ immediate: true });
+                }
+                isDrawing = false;
+            };
+
+            stage.addEventListener('touchstart', e => {
+                if (e.target.closest('.zoom-controls') || e.target.closest('.stage-bg-controls') || e.target.closest('.empty-state') || e.target.classList.contains('marker')) return;
+                cursor.style.display = 'none';
+                if (!activeItem) return;
+
+                if (e.touches.length === 2) {
+                    e.preventDefault();
+                    cancelActiveTouchStroke();
+                    touchPinching = true;
+                    touchStartDist = Math.max(10, getTouchDist(e.touches[0], e.touches[1]));
+                    touchStartZoom = zoomLevel;
+                    const mid = getTouchMid(e.touches[0], e.touches[1]);
+                    touchStartMidX = mid.x;
+                    touchStartMidY = mid.y;
+                    touchStartPanX = panX;
+                    touchStartPanY = panY;
+                    return;
+                }
+
+                if (e.touches.length === 1) {
+                    e.preventDefault();
+                    const touch = e.touches[0];
+                    const rect = canvas.getBoundingClientRect();
+                    const x = (touch.clientX - rect.left) * (canvas.width / rect.width);
+                    const y = (touch.clientY - rect.top) * (canvas.height / rect.height);
+                    if (x < 0 || x > canvas.width || y < 0 || y > canvas.height) return;
+
+                    if (currentTool === 'magic') {
+                        try {
+                            const px = Math.min(canvas.width - 1, Math.max(0, Math.floor(x)));
+                            const py = Math.min(canvas.height - 1, Math.max(0, Math.floor(y)));
+                            const sampleCtx = (originalCanvas || canvas).getContext('2d', { willReadFrequently: true });
+                            const pixel = sampleCtx.getImageData(px, py, 1, 1).data;
+                            const pt = { x, y, color: { r: pixel[0], g: pixel[1], b: pixel[2] } };
+                            activeItem.points.push(pt);
+                            pushHistory({ type: 'magic', ref: pt });
+                            scheduleRender({ immediate: true, updateMarkers: true });
+                        } catch (err) { console.error(err); }
+                    } else if (currentTool === 'select') {
+                        isDrawing = true;
+                        let pixel = [0, 0, 0, 0];
+                        try {
+                            const px = Math.min(canvas.width - 1, Math.max(0, Math.floor(x)));
+                            const py = Math.min(canvas.height - 1, Math.max(0, Math.floor(y)));
+                            pixel = canvas.getContext('2d', { willReadFrequently: true }).getImageData(px, py, 1, 1).data;
+                        } catch (err) { }
+                        selectionRect = { startX: x, startY: y, x, y, w: 0, h: 0, color: { r: pixel[0], g: pixel[1], b: pixel[2], a: pixel[3] } };
+                        currentStroke = null;
+                        updateSelectionVis();
+                    } else if (currentTool === 'eraser' || currentTool === 'restore') {
+                        isDrawing = true;
+                        currentStroke = {
+                            tool: currentTool,
+                            size: currentBrushSize,
+                            hardness: currentBrushHardness,
+                            opacity: currentBrushOpacity,
+                            path: [{ x, y }]
+                        };
+                        activeItem.strokes.push(currentStroke);
+                        pushHistory({ type: 'stroke', ref: currentStroke });
+                        lastX = x;
+                        lastY = y;
+                        drawLiveSegment(x, y, x, y, currentTool === 'restore');
+                    }
+                }
+            }, { passive: false });
+
+            stage.addEventListener('touchmove', e => {
+                if (!activeItem) return;
+                if (touchPinching && e.touches.length === 2) {
+                    e.preventDefault();
+                    const dist = getTouchDist(e.touches[0], e.touches[1]);
+                    const mid = getTouchMid(e.touches[0], e.touches[1]);
+                    zoomLevel = Math.max(0.25, Math.min(18, touchStartZoom * (dist / touchStartDist)));
+                    panX = touchStartPanX + (mid.x - touchStartMidX);
+                    panY = touchStartPanY + (mid.y - touchStartMidY);
+                    applyTransform();
+                    return;
+                }
+                if (isDrawing && e.touches.length === 1) {
+                    e.preventDefault();
+                    const touch = e.touches[0];
+                    const rect = canvas.getBoundingClientRect();
+                    const x = Math.max(0, Math.min(canvas.width, (touch.clientX - rect.left) * (canvas.width / rect.width)));
+                    const y = Math.max(0, Math.min(canvas.height, (touch.clientY - rect.top) * (canvas.height / rect.height)));
+
+                    if (currentTool === 'select' && selectionRect) {
+                        selectionRect.w = Math.abs(x - selectionRect.startX);
+                        selectionRect.h = Math.abs(y - selectionRect.startY);
+                        selectionRect.x = Math.min(x, selectionRect.startX);
+                        selectionRect.y = Math.min(y, selectionRect.startY);
+                        updateSelectionVis();
+                    } else if (currentStroke && (currentTool === 'eraser' || currentTool === 'restore')) {
+                        currentStroke.path.push({ x, y });
+                        drawLiveSegment(lastX, lastY, x, y, currentTool === 'restore');
+                        lastX = x;
+                        lastY = y;
+                    }
+                }
+            }, { passive: false });
+
+            const finishTouch = e => {
+                if (!e.touches || e.touches.length < 2) touchPinching = false;
+                if (!e.touches || e.touches.length === 0) {
+                    if (isDrawing) {
+                        isDrawing = false;
+                        if (currentTool === 'select') {
+                            updateSelectionVis();
+                        } else if (currentStroke) {
+                            currentStroke = null;
+                            scheduleRender({ immediate: true });
+                        }
+                    }
+                }
+            };
+            stage.addEventListener('touchend', finishTouch);
+            stage.addEventListener('touchcancel', finishTouch);
 
             window.addEventListener('keydown', e => {
                 const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
