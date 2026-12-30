@@ -1,9 +1,10 @@
-const CACHE_NAME = 'omega-suite-v9'; // Bump version to force update
+const CACHE_NAME = 'omega-suite-v10'; // Bump version to force update
 const ASSETS = [
   './',
   './index.html',
   './png%20fichier.html',
   './png-manuel.html',
+  './firebase-ai-client.js',
   './pixelart.html',
   './games.html',
   './64.html',
