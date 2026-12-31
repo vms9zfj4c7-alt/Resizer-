@@ -3,8 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Arcade Ultimate - V17 Simon</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Jeux</title>
 
     <link rel="icon" id="appIcon" type="image/png" href="icon-dark.png">
     <link rel="apple-touch-icon" href="icon-dark.png">
@@ -13,11 +13,11 @@
     <style>
         /* --- DESIGN GLOBAL --- */
         :root {
-            --bg-color: #0a0a12;
-            --panel-bg: #16213e;
-            --text-color: #ecf0f1;
-            --accent-gold: #f1c40f;
-            --vault-color: #2c3e50;
+            --bg-color: #0b0b0b;
+            --panel-bg: #212121;
+            --text-color: #efefef;
+            --accent-gold: #c0c0c0;
+            --vault-color: #3b3b3b;
             --tron-cyan: #00fff2;
             --tron-orange: #ff6b6b;
             /* Simon Colors */
@@ -51,7 +51,7 @@
             text-align: center;
             margin: 20px 0;
             letter-spacing: 2px;
-            text-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+            text-shadow: 0 0 10px rgba(192, 192, 192,  0.5);
             font-size: 1.8rem;
         }
 
@@ -66,11 +66,11 @@
         }
 
         h3 {
-            border-bottom: 1px solid #7f8c8d;
+            border-bottom: 1px solid #898989;
             padding-bottom: 5px;
             margin-top: 20px;
             font-size: 16px;
-            color: #3498db;
+            color: #888888;
         }
 
         /* MENUS RESPONSIVE */
@@ -78,8 +78,8 @@
             background-color: var(--panel-bg);
             padding: 20px;
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            border: 2px solid #30475e;
+            box-shadow: 0 10px 30px rgba(0, 0, 0,  0.5);
+            border: 2px solid #444444;
             text-align: center;
             width: 90%;
             max-width: 500px;
@@ -109,7 +109,7 @@
             cursor: pointer;
             transition: all 0.2s;
             font-weight: bold;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 6px rgba(0, 0, 0,  0.3);
             position: relative;
             overflow: hidden;
             margin: 8px 0;
@@ -118,7 +118,7 @@
 
         button:hover {
             transform: translateY(-3px);
-            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 7px 15px rgba(0, 0, 0,  0.4);
             filter: brightness(1.1);
         }
 
@@ -128,15 +128,15 @@
 
         /* BOUTON RETOUR (FIXE) */
         .back-to-hub {
-            background-color: #7f8c8d;
+            background-color: #898989;
             padding: 8px 15px;
             font-size: 14px;
             position: fixed;
             top: 10px;
             left: 10px;
             z-index: 9999;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
-            border: 1px solid #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0,  0.8);
+            border: 1px solid #ffffff;
             border-radius: 20px;
         }
 
@@ -153,7 +153,7 @@
             top: -50px;
             left: 50%;
             transform: translateX(-50%);
-            background-color: #2c3e50;
+            background-color: #3b3b3b;
             padding: 5px 15px;
             border-radius: 20px;
             border: 1px solid var(--accent-gold);
@@ -206,7 +206,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.95);
+            background: rgba(0, 0, 0,  0.95);
             z-index: 10000;
             align-items: center;
             justify-content: center;
@@ -220,7 +220,7 @@
             width: 90%;
             max-width: 400px;
             border: 2px solid var(--accent-gold);
-            box-shadow: 0 0 30px rgba(241, 196, 15, 0.3);
+            box-shadow: 0 0 30px rgba(192, 192, 192,  0.3);
             text-align: center;
             max-height: 80vh;
             overflow-y: auto;
@@ -250,8 +250,8 @@
         .lb-tab {
             padding: 5px 10px;
             font-size: 12px;
-            background: #16213e;
-            border: 1px solid #7f8c8d;
+            background: #212121;
+            border: 1px solid #898989;
             cursor: pointer;
             border-radius: 5px;
         }
@@ -270,29 +270,29 @@
         }
 
         table.lb-table th {
-            background: #16213e;
+            background: #212121;
             padding: 8px;
             color: var(--accent-gold);
         }
 
         table.lb-table td {
             padding: 8px;
-            border-bottom: 1px solid #7f8c8d;
+            border-bottom: 1px solid #898989;
         }
 
         table.lb-table tr:nth-child(1) td {
-            color: #f1c40f;
+            color: #c0c0c0;
             font-weight: bold;
             font-size: 1.2em;
         }
 
         table.lb-table tr:nth-child(2) td {
-            color: #bdc3c7;
+            color: #c2c2c2;
             font-weight: bold;
         }
 
         table.lb-table tr:nth-child(3) td {
-            color: #e67e22;
+            color: #8d8d8d;
             font-weight: bold;
         }
 
@@ -306,12 +306,12 @@
             margin: 15px 0;
             border-radius: 5px;
             border: none;
-            background: #ecf0f1;
-            color: #2c3e50;
+            background: #efefef;
+            color: #3b3b3b;
         }
 
         #vaultError {
-            color: #e74c3c;
+            color: #6c6c6c;
             font-weight: bold;
             display: none;
             margin-bottom: 10px;
@@ -354,7 +354,7 @@
 
         .vault-group label {
             font-size: 14px;
-            color: #bdc3c7;
+            color: #c2c2c2;
             flex: 1;
         }
 
@@ -364,8 +364,8 @@
             padding: 8px;
             border-radius: 5px;
             border: none;
-            background: #ecf0f1;
-            color: #2c3e50;
+            background: #efefef;
+            color: #3b3b3b;
             font-weight: bold;
             font-size: 16px;
         }
@@ -384,45 +384,45 @@
         }
 
         .btn-snake-hub {
-            background: linear-gradient(45deg, #8e44ad, #9b59b6);
+            background: linear-gradient(45deg, #5b5b5b, #6e6e6e);
         }
 
         .btn-mine-hub {
-            background: linear-gradient(45deg, #2980b9, #3498db);
+            background: linear-gradient(45deg, #727272, #888888);
         }
 
         .btn-ttt-hub {
-            background: linear-gradient(45deg, #c0392b, #e74c3c);
+            background: linear-gradient(45deg, #555555, #6c6c6c);
         }
 
         .btn-c4-hub {
-            background: linear-gradient(45deg, #d35400, #e67e22);
+            background: linear-gradient(45deg, #696969, #8d8d8d);
         }
 
         .btn-tetris-hub {
-            background: linear-gradient(45deg, #16a085, #1abc9c);
+            background: linear-gradient(45deg, #818181, #979797);
         }
 
         .btn-pong-hub {
-            background: linear-gradient(45deg, #e17055, #d63031);
+            background: linear-gradient(45deg, #868686, #535353);
         }
 
         .btn-tron-hub {
-            background: linear-gradient(45deg, #00cec9, #00fff2);
-            box-shadow: 0 0 15px rgba(0, 255, 242, 0.4);
+            background: linear-gradient(45deg, #a2a2a2, #c8c8c8);
+            box-shadow: 0 0 15px rgba(200, 200, 200,  0.4);
         }
 
         .btn-mm-hub {
-            background: linear-gradient(45deg, #fd79a8, #e84393);
+            background: linear-gradient(45deg, #989898, #6c6c6c);
         }
 
         .btn-simon-hub {
-            background: linear-gradient(45deg, #e67e22, #f39c12);
-            box-shadow: 0 0 15px rgba(243, 156, 18, 0.3);
+            background: linear-gradient(45deg, #8d8d8d, #a5a5a5);
+            box-shadow: 0 0 15px rgba(165, 165, 165,  0.3);
         }
 
         .btn-custom {
-            background-color: #8e44ad;
+            background-color: #5b5b5b;
             border: 1px dashed var(--accent-gold);
             color: var(--accent-gold);
             width: 100%;
@@ -437,19 +437,19 @@
         }
 
         .btn-pvp {
-            background-color: #3498db;
+            background-color: #888888;
         }
 
         .btn-easy {
-            background-color: #2ecc71;
+            background-color: #a4a4a4;
         }
 
         .btn-medium {
-            background-color: #f39c12;
+            background-color: #a5a5a5;
         }
 
         .btn-hard {
-            background-color: #e74c3c;
+            background-color: #6c6c6c;
         }
 
         /* CONTAINERS JEUX */
@@ -490,9 +490,9 @@
 
         /* GENERAL CANVAS/GRID */
         canvas {
-            background-color: #000;
-            border: 2px solid #ecf0f1;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            background-color: #000000;
+            border: 2px solid #efefef;
+            box-shadow: 0 0 20px rgba(0, 0, 0,  0.5);
             display: none;
             border-radius: 4px;
             margin: 0 auto;
@@ -507,10 +507,10 @@
             margin-bottom: 20px;
             font-size: 18px;
             cursor: pointer;
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255,  0.05);
             padding: 15px;
             border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255,  0.1);
             width: 100%;
             box-sizing: border-box;
         }
@@ -532,7 +532,7 @@
             border-radius: 10px;
             margin-bottom: 15px;
             box-sizing: border-box;
-            border: 1px solid #34495e;
+            border: 1px solid #464646;
         }
 
         .score-board-common {
@@ -547,26 +547,26 @@
 
         .score-box {
             padding: 10px 15px;
-            background: #16213e;
+            background: #212121;
             border-radius: 8px;
-            border: 1px solid #30475e;
+            border: 1px solid #444444;
             min-width: 60px;
             text-align: center;
         }
 
         .p1-score {
-            color: #e74c3c;
-            border-bottom: 3px solid #e74c3c;
+            color: #6c6c6c;
+            border-bottom: 3px solid #6c6c6c;
         }
 
         .p2-score {
-            color: #3498db;
-            border-bottom: 3px solid #3498db;
+            color: #888888;
+            border-bottom: 3px solid #888888;
         }
 
         .p2-score-c4 {
-            color: #f1c40f;
-            border-bottom: 3px solid #f1c40f;
+            color: #c0c0c0;
+            border-bottom: 3px solid #c0c0c0;
         }
 
         /* GRILLES */
@@ -576,7 +576,7 @@
             background-color: var(--panel-bg);
             padding: 5px;
             border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0,  0.5);
             margin: 0 auto;
             touch-action: none;
             width: 95vw;
@@ -589,7 +589,7 @@
             background-color: var(--panel-bg);
             padding: 5px;
             border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0,  0.5);
             position: relative;
             margin: 0 auto;
             touch-action: none;
@@ -613,43 +613,43 @@
 
         /* Mine */
         .cell {
-            background-color: #0f3460;
+            background-color: #2f2f2f;
             border-radius: 3px;
             font-size: 18px;
         }
 
         .cell:hover {
-            background-color: #1f4287;
+            background-color: #404040;
         }
 
         .cell.revealed {
-            background-color: #2c2c54;
+            background-color: #2f2f2f;
             cursor: default;
         }
 
         .cell.bomb {
-            background-color: #e94560;
+            background-color: #6a6a6a;
         }
 
         .cell.flag {
-            color: #f1c40f;
+            color: #c0c0c0;
         }
 
         .c1 {
-            color: #3498db;
+            color: #888888;
         }
 
         .c2 {
-            color: #2ecc71;
+            color: #a4a4a4;
         }
 
         .c3 {
-            color: #e74c3c;
+            color: #6c6c6c;
         }
 
         /* TTT */
         .dynamic-grid.ttt-grid-style {
-            background-color: #30475e;
+            background-color: #444444;
         }
 
         .ttt-cell {
@@ -660,20 +660,20 @@
         }
 
         .ttt-cell:hover {
-            background-color: #2c3e50;
+            background-color: #3b3b3b;
         }
 
         .ttt-cell.x {
-            color: #e74c3c;
+            color: #6c6c6c;
         }
 
         .ttt-cell.o {
-            color: #3498db;
+            color: #888888;
         }
 
         /* Connect 4 */
         .dynamic-grid.c4-grid-style {
-            background-color: #0984e3;
+            background-color: #717171;
             gap: 1%;
             padding: 2%;
         }
@@ -681,15 +681,15 @@
         .c4-cell {
             background-color: var(--bg-color);
             border-radius: 50%;
-            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0,  0.5);
         }
 
         .c4-cell.red {
-            background-color: #e74c3c;
+            background-color: #6c6c6c;
         }
 
         .c4-cell.yellow {
-            background-color: #f1c40f;
+            background-color: #c0c0c0;
         }
 
         .disappear {
@@ -728,17 +728,17 @@
             font-size: 16px;
             height: auto;
             flex-shrink: 0;
-            background-color: #27ae60;
+            background-color: #8c8c8c;
             border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 4px 10px rgba(0, 0, 0,  0.5);
             display: inline-block;
         }
 
         /* TETRIS UI */
         #tetrisBoard {
-            border: 4px solid #16a085;
+            border: 4px solid #818181;
             display: block;
-            box-shadow: 0 0 20px rgba(22, 160, 133, 0.4);
+            box-shadow: 0 0 20px rgba(129, 129, 129,  0.4);
             max-height: 60vh;
         }
 
@@ -753,7 +753,7 @@
 
         .tetris-panel {
             background-color: var(--panel-bg);
-            border: 2px solid #16a085;
+            border: 2px solid #818181;
             border-radius: 10px;
             padding: 5px;
             text-align: center;
@@ -762,13 +762,13 @@
 
         .tetris-panel h4 {
             margin: 0 0 5px 0;
-            color: #1abc9c;
+            color: #979797;
             font-size: 12px;
         }
 
         #nextPieceCanvas {
-            background-color: #000;
-            border: 1px solid #34495e;
+            background-color: #000000;
+            border: 1px solid #464646;
             margin: 0 auto;
             display: block;
             width: 60px;
@@ -783,7 +783,7 @@
 
         /* PONG UI */
         #pongCanvas {
-            border: 2px solid #e17055;
+            border: 2px solid #868686;
             cursor: none;
             width: 95%;
             height: auto;
@@ -795,15 +795,15 @@
             font-size: 24px;
             font-weight: bold;
             margin-bottom: 10px;
-            color: #e17055;
+            color: #868686;
             letter-spacing: 5px;
         }
 
         /* TRON UI */
         #tronCanvas {
             border: 2px solid var(--tron-cyan);
-            box-shadow: 0 0 15px rgba(0, 255, 242, 0.3);
-            background-color: #000;
+            box-shadow: 0 0 15px rgba(200, 200, 200,  0.3);
+            background-color: #000000;
             width: 95%;
             height: auto;
             aspect-ratio: 3/2;
@@ -832,10 +832,10 @@
             grid-template-columns: 1fr 1fr;
             gap: 15px;
             padding: 15px;
-            background: #2c3e50;
+            background: #3b3b3b;
             border-radius: 50%;
-            border: 4px solid #7f8c8d;
-            box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+            border: 4px solid #898989;
+            box-shadow: 0 0 30px rgba(0, 0, 0,  0.6);
             width: 90vw;
             max-width: 350px;
             aspect-ratio: 1/1;
@@ -919,10 +919,10 @@
 
         /* MASTERMIND UI */
         .mm-board {
-            background-color: #2d3436;
+            background-color: #333333;
             padding: 10px;
             border-radius: 10px;
-            border: 2px solid #636e72;
+            border: 2px solid #6c6c6c;
             width: 95%;
             max-width: 350px;
             box-sizing: border-box;
@@ -933,7 +933,7 @@
             gap: 5px;
             align-items: center;
             margin-bottom: 5px;
-            border-bottom: 1px solid #444;
+            border-bottom: 1px solid #444444;
             padding-bottom: 5px;
             justify-content: center;
         }
@@ -947,8 +947,8 @@
             width: 25px;
             height: 25px;
             border-radius: 50%;
-            background-color: #1a1a2e;
-            border: 2px solid #555;
+            background-color: #1b1b1b;
+            border: 2px solid #555555;
             cursor: pointer;
             transition: all 0.2s;
         }
@@ -973,7 +973,7 @@
             height: 25px;
             align-items: center;
             justify-content: center;
-            background: rgba(0, 0, 0, 0.3);
+            background: rgba(0, 0, 0,  0.3);
             border-radius: 4px;
             padding: 0 2px;
         }
@@ -1001,7 +1001,7 @@
             display: flex;
             gap: 8px;
             margin-top: 15px;
-            background: #16213e;
+            background: #212121;
             padding: 10px;
             border-radius: 10px;
             flex-wrap: wrap;
@@ -1034,8 +1034,8 @@
             position: absolute;
             width: 60px;
             height: 60px;
-            background: rgba(255, 255, 255, 0.15);
-            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255,  0.15);
+            border: 2px solid rgba(255, 255, 255,  0.3);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -1048,7 +1048,7 @@
         }
 
         .dpad-btn:active {
-            background: rgba(241, 196, 15, 0.5);
+            background: rgba(192, 192, 192,  0.5);
             transform: scale(0.95);
         }
 
@@ -1080,9 +1080,9 @@
             right: 20px;
             width: 70px;
             height: 70px;
-            background: rgba(231, 76, 60, 0.3);
+            background: rgba(108, 108, 108,  0.3);
             border-radius: 50%;
-            border: 2px solid #e74c3c;
+            border: 2px solid #6c6c6c;
             z-index: 9001;
             align-items: center;
             justify-content: center;
@@ -1093,9 +1093,10 @@
         }
 
         #actionBtn:active {
-            background: #e74c3c;
+            background: #6c6c6c;
         }
     </style>
+    <link rel="stylesheet" href="interface.css">
 </head>
 
 <body>
@@ -1226,7 +1227,7 @@
         <div id="vaultBtn" onclick="openVault()">🔒</div>
         <div id="leaderboardBtn" onclick="openLeaderboard()">🏆</div>
 
-        <h1>🎮 ARCADE ZONE</h1>
+        <h1>Jeux</h1>
         <p>Sélectionnez votre jeu :</p>
         <button class="btn-hub btn-simon-hub" onclick="loadSimonSystem()">🧠 SIMON</button>
         <button class="btn-hub btn-tetris-hub" onclick="loadTetrisSystem()">🧱 TETRIS</button>

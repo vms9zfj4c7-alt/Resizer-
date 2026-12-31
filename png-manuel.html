@@ -3,64 +3,63 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Studio PNG Pro">
+    <meta name="apple-mobile-web-app-title" content="Retouche PNG">
     <meta name="theme-color" id="themeColorMeta" content="#09090b">
-    <title>Studio PNG Pro - Éditeur manuel</title>
+    <title>Retouche manuelle</title>
     <meta name="description"
-        content="Studio PNG Pro : éditeur manuel complet avec baguette magique, gomme, restauration, sélection, contour sticker, ombre portée et export par lot.">
+        content="Retouche PNG : éditeur manuel complet avec baguette magique, gomme, restauration, sélection, contour sticker, ombre portée et export par lot.">
     <link rel="icon" id="appIcon" type="image/png" href="icon-dark.png">
     <link rel="apple-touch-icon" href="icon-dark.png">
     <link rel="manifest" id="appManifest" href="manifest-dark.json">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="assets/vendor/jszip.min.js"></script>
+    <script src="assets/vendor/FileSaver.min.js"></script>
+    <script src="assets/vendor/localforage.min.js"></script>
     <style>
         :root {
-            --bg-body: #09090b;
-            --bg-card: rgba(30, 41, 59, 0.72);
-            --bg-card-solid: #161e2e;
-            --bg-panel-inner: rgba(255, 255, 255, 0.04);
-            --bg-input: rgba(15, 23, 42, 0.7);
-            --primary: #a855f7;
-            --primary-hover: #9333ea;
-            --primary-glow: rgba(168, 85, 247, 0.35);
-            --accent: #2dd4bf;
-            --accent-hover: #14b8a6;
-            --accent-glow: rgba(45, 212, 191, 0.3);
-            --danger: #f43f5e;
-            --text: #f8fafc;
-            --text-muted: #94a3b8;
-            --border: rgba(255, 255, 255, 0.1);
-            --border-strong: rgba(255, 255, 255, 0.18);
-            --bg-stage: #111827;
-            --checker-color: rgba(255, 255, 255, 0.06);
-            --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+            --bg-body: #090909;
+            --bg-card: rgba(40, 40, 40,  0.72);
+            --bg-card-solid: #1d1d1d;
+            --bg-panel-inner: rgba(255, 255, 255,  0.04);
+            --bg-input: rgba(23, 23, 23,  0.7);
+            --primary: #727272;
+            --primary-hover: #555555;
+            --primary-glow: rgba(114, 114, 114,  0.35);
+            --accent: #afafaf;
+            --accent-hover: #949494;
+            --accent-glow: rgba(175, 175, 175,  0.3);
+            --danger: #686868;
+            --text: #fafafa;
+            --text-muted: #a1a1a1;
+            --border: rgba(255, 255, 255,  0.1);
+            --border-strong: rgba(255, 255, 255,  0.18);
+            --bg-stage: #181818;
+            --checker-color: rgba(255, 255, 255,  0.06);
+            --shadow-card: 0 12px 32px -8px rgba(0, 0, 0,  0.45);
         }
 
         [data-theme="light"] {
-            --bg-body: #e0e7ff;
-            --bg-card: rgba(255, 255, 255, 0.82);
+            --bg-body: #e7e7e7;
+            --bg-card: rgba(255, 255, 255,  0.82);
             --bg-card-solid: #ffffff;
-            --bg-panel-inner: rgba(15, 23, 42, 0.04);
-            --bg-input: rgba(255, 255, 255, 0.92);
-            --primary: #9333ea;
-            --primary-hover: #7e22ce;
-            --primary-glow: rgba(147, 51, 234, 0.25);
-            --accent: #0d9488;
-            --accent-hover: #0f766e;
-            --accent-glow: rgba(13, 148, 136, 0.25);
-            --danger: #e11d48;
-            --text: #0f172a;
-            --text-muted: #64748b;
-            --border: rgba(15, 23, 42, 0.1);
-            --border-strong: rgba(15, 23, 42, 0.2);
-            --bg-stage: #cbd5e1;
-            --checker-color: rgba(15, 23, 42, 0.08);
-            --shadow-card: 0 12px 32px -10px rgba(30, 41, 59, 0.18);
+            --bg-panel-inner: rgba(23, 23, 23,  0.04);
+            --bg-input: rgba(255, 255, 255,  0.92);
+            --primary: #555555;
+            --primary-hover: #424242;
+            --primary-glow: rgba(85, 85, 85,  0.25);
+            --accent: #767676;
+            --accent-hover: #606060;
+            --accent-glow: rgba(118, 118, 118,  0.25);
+            --danger: #4a4a4a;
+            --text: #171717;
+            --text-muted: #727272;
+            --border: rgba(23, 23, 23,  0.1);
+            --border-strong: rgba(23, 23, 23,  0.2);
+            --bg-stage: #d4d4d4;
+            --checker-color: rgba(23, 23, 23,  0.08);
+            --shadow-card: 0 12px 32px -10px rgba(40, 40, 40,  0.18);
         }
 
         * {
@@ -78,9 +77,7 @@
         body {
             font-family: 'Outfit', system-ui, -apple-system, sans-serif;
             background-color: var(--bg-body);
-            background-image:
-                radial-gradient(circle at 12% 18%, rgba(45, 212, 191, 0.12), transparent 30%),
-                radial-gradient(circle at 88% 82%, rgba(168, 85, 247, 0.14), transparent 30%);
+            background-image: none;
             background-attachment: fixed;
             color: var(--text);
             padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
@@ -126,12 +123,12 @@
         }
 
         ::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.3);
+            background: rgba(161, 161, 161,  0.3);
             border-radius: 99px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: rgba(148, 163, 184, 0.5);
+            background: rgba(161, 161, 161,  0.5);
         }
 
         .app-container {
@@ -328,7 +325,7 @@
         }
 
         .editor-stage.bg-dark {
-            background-color: #0f172a;
+            background-color: #171717;
             background-image: none;
         }
 
@@ -384,8 +381,8 @@
             display: none;
             position: absolute;
             border: 2px dashed #ffffff;
-            background: rgba(168, 85, 247, 0.16);
-            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(0, 0, 0, 0.4);
+            background: rgba(114, 114, 114,  0.16);
+            box-shadow: 0 0 0 1px rgba(0, 0, 0,  0.85), inset 0 0 0 1px rgba(0, 0, 0,  0.4);
             z-index: 40;
             pointer-events: none;
         }
@@ -394,25 +391,25 @@
             position: absolute;
             top: -24px;
             left: 0;
-            background: rgba(15, 23, 42, 0.9);
-            color: #f8fafc;
+            background: rgba(23, 23, 23,  0.9);
+            color: #fafafa;
             font-size: 0.7rem;
             font-weight: 700;
             padding: 2px 7px;
             border-radius: 6px;
             white-space: nowrap;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255,  0.15);
             line-height: 1.4;
         }
 
         #customCursor {
             position: fixed;
-            border: 2px solid #f8fafc;
+            border: 2px solid #fafafa;
             border-radius: 50%;
             pointer-events: none;
             z-index: 9999;
             display: none;
-            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.65);
+            box-shadow: 0 0 0 1px rgba(0, 0, 0,  0.65);
             transform: translate(-50%, -50%);
         }
 
@@ -469,8 +466,8 @@
             gap: 8px;
             padding: 9px 18px;
             border-radius: 11px;
-            background: linear-gradient(135deg, var(--accent), #0ea5e9);
-            color: #021614;
+            background: linear-gradient(135deg, var(--accent), #8a8a8a);
+            color: #121212;
             font-weight: 700;
             font-size: 0.88rem;
         }
@@ -481,7 +478,7 @@
             inset: 14px;
             border-radius: 24px;
             border: 3px dashed var(--accent);
-            background: rgba(9, 9, 11, 0.78);
+            background: rgba(9, 9, 9,  0.78);
             backdrop-filter: blur(10px);
             display: none;
             align-items: center;
@@ -490,7 +487,7 @@
             gap: 12px;
             z-index: 5000;
             pointer-events: none;
-            color: #f8fafc;
+            color: #fafafa;
             font-size: 1.35rem;
             font-weight: 700;
         }
@@ -505,7 +502,7 @@
             width: 14px;
             height: 14px;
             border: 2px solid #ffffff;
-            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 0 1px rgba(0, 0, 0,  0.7), 0 2px 6px rgba(0, 0, 0,  0.4);
             border-radius: 50%;
             transform: translate(-50%, -50%);
             z-index: 15;
@@ -536,14 +533,14 @@
         }
 
         .toast-pill {
-            background: rgba(15, 23, 42, 0.92);
-            color: #f8fafc;
-            border: 1px solid rgba(45, 212, 191, 0.45);
+            background: rgba(23, 23, 23,  0.92);
+            color: #fafafa;
+            border: 1px solid rgba(175, 175, 175,  0.45);
             padding: 7px 14px;
             border-radius: 99px;
             font-size: 0.82rem;
             font-weight: 600;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 8px 24px rgba(0, 0, 0,  0.35);
             backdrop-filter: blur(10px);
             animation: toastIn 0.2s ease-out;
         }
@@ -580,7 +577,7 @@
             width: 22px;
             height: 22px;
             border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.35);
+            border: 2px solid rgba(255, 255, 255,  0.35);
             cursor: pointer;
             padding: 0;
             transition: transform 0.15s, border-color 0.15s;
@@ -597,23 +594,23 @@
         }
 
         .bg-swatch.sw-checker {
-            background-color: #334155;
+            background-color: #3f3f3f;
             background-image:
-                linear-gradient(45deg, #64748b 25%, transparent 25%),
-                linear-gradient(-45deg, #64748b 25%, transparent 25%),
-                linear-gradient(45deg, transparent 75%, #64748b 75%),
-                linear-gradient(-45deg, transparent 75%, #64748b 75%);
+                linear-gradient(45deg, #727272 25%, transparent 25%),
+                linear-gradient(-45deg, #727272 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #727272 75%),
+                linear-gradient(-45deg, transparent 75%, #727272 75%);
             background-size: 8px 8px;
             background-position: 0 0, 0 4px, 4px -4px, -4px 0;
         }
 
         .bg-swatch.sw-dark {
-            background: #0f172a;
+            background: #171717;
         }
 
         .bg-swatch.sw-light {
             background: #ffffff;
-            border-color: rgba(15, 23, 42, 0.25);
+            border-color: rgba(23, 23, 23,  0.25);
         }
 
         .bg-swatch.sw-green {
@@ -664,7 +661,7 @@
 
         .zoom-btn.active {
             background: var(--accent);
-            color: #021614;
+            color: #121212;
         }
 
         .zoom-btn.markers-off {
@@ -680,7 +677,7 @@
         .loading-overlay {
             position: absolute;
             inset: 0;
-            background: rgba(9, 9, 11, 0.7);
+            background: rgba(9, 9, 9,  0.7);
             backdrop-filter: blur(4px);
             display: none;
             align-items: center;
@@ -696,7 +693,7 @@
             width: 18px;
             height: 18px;
             border-radius: 50%;
-            border: 2.5px solid rgba(255, 255, 255, 0.25);
+            border: 2.5px solid rgba(255, 255, 255,  0.25);
             border-top-color: var(--accent);
             animation: spin 0.75s linear infinite;
         }
@@ -759,14 +756,14 @@
         }
 
         .tool-btn.active {
-            background: linear-gradient(135deg, var(--primary), #7c3aed);
+            background: linear-gradient(135deg, var(--primary), #555555);
             color: #ffffff;
             border-color: transparent;
             box-shadow: 0 4px 14px var(--primary-glow);
         }
 
         .tool-btn.active span.tool-label {
-            color: rgba(255, 255, 255, 0.92);
+            color: rgba(255, 255, 255,  0.92);
         }
 
         .sidebar-tabs {
@@ -801,7 +798,7 @@
         .tab-btn.active {
             background: var(--bg-card-solid);
             color: var(--accent);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+            box-shadow: 0 2px 8px rgba(0, 0, 0,  0.16);
         }
 
         .sidebar-scroll {
@@ -897,7 +894,7 @@
         input[type="range"] {
             width: 100%;
             height: 5px;
-            background: rgba(148, 163, 184, 0.28);
+            background: rgba(161, 161, 161,  0.28);
             border-radius: 99px;
             appearance: none;
             -webkit-appearance: none;
@@ -913,7 +910,7 @@
             background: var(--accent);
             border: 2px solid var(--bg-card-solid);
             border-radius: 50%;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 2px 6px rgba(0, 0, 0,  0.35);
             transition: transform 0.12s;
         }
 
@@ -967,7 +964,7 @@
             width: 22px;
             height: 22px;
             border-radius: 6px;
-            border: 1px solid rgba(148, 163, 184, 0.45);
+            border: 1px solid rgba(161, 161, 161,  0.45);
             cursor: pointer;
             padding: 0;
             flex-shrink: 0;
@@ -1001,7 +998,7 @@
             width: 11px;
             height: 11px;
             border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255,  0.5);
         }
 
         .point-chip-del {
@@ -1047,13 +1044,13 @@
         }
 
         .btn-auto {
-            background: linear-gradient(135deg, var(--accent), #0ea5e9);
-            color: #021614;
+            background: linear-gradient(135deg, var(--accent), #8a8a8a);
+            color: #121212;
             box-shadow: 0 4px 16px var(--accent-glow);
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary), #7c3aed);
+            background: linear-gradient(135deg, var(--primary), #555555);
             color: #ffffff;
             box-shadow: 0 4px 16px var(--primary-glow);
         }
@@ -1069,8 +1066,8 @@
         }
 
         .btn-danger {
-            background: rgba(244, 63, 94, 0.14);
-            border: 1px solid rgba(244, 63, 94, 0.35);
+            background: rgba(104, 104, 104,  0.14);
+            border: 1px solid rgba(104, 104, 104,  0.35);
             color: var(--danger);
         }
 
@@ -1208,14 +1205,14 @@
             height: 8px;
             border-radius: 50%;
             background: var(--accent);
-            border: 1px solid rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 0, 0,  0.5);
         }
 
         .thumb-remove {
             position: absolute;
             top: 2px;
             right: 2px;
-            background: rgba(244, 63, 94, 0.92);
+            background: rgba(104, 104, 104,  0.92);
             color: #ffffff;
             border: none;
             border-radius: 50%;
@@ -1242,8 +1239,8 @@
             height: 40px;
             padding: 0 12px;
             border-radius: 10px;
-            border: 1px solid rgba(244, 63, 94, 0.3);
-            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid rgba(104, 104, 104,  0.3);
+            background: rgba(104, 104, 104,  0.1);
             color: var(--danger);
             font-family: inherit;
             font-size: 0.74rem;
@@ -1255,14 +1252,14 @@
         }
 
         .thumb-clear:hover {
-            background: rgba(244, 63, 94, 0.22);
+            background: rgba(104, 104, 104,  0.22);
         }
 
         /* SHORTCUTS MODAL */
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(9, 9, 11, 0.72);
+            background: rgba(9, 9, 9,  0.72);
             backdrop-filter: blur(8px);
             display: none;
             align-items: center;
@@ -1282,7 +1279,7 @@
             border: 1px solid var(--border-strong);
             border-radius: 20px;
             padding: 22px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 24px 60px rgba(0, 0, 0,  0.55);
         }
 
         .modal-header {
@@ -1474,6 +1471,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="interface.css">
 </head>
 
 <body>
@@ -1499,7 +1497,7 @@
                             <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
                         </svg>
                     </span>
-                    <span class="brand-title">Studio PNG Pro</span>
+                    <span class="brand-title">Retouche PNG</span>
                 </button>
                 <div class="image-meta" id="imageMeta"></div>
             </div>
@@ -2446,7 +2444,7 @@
             const svg = document.getElementById('themeIconSvg');
             if (svg) svg.innerHTML = isLight ? SUN_SVG : MOON_SVG;
             const metaColor = document.getElementById('themeColorMeta');
-            if (metaColor) metaColor.setAttribute('content', isLight ? '#e0e7ff' : '#09090b');
+            if (metaColor) metaColor.setAttribute('content', isLight ? '#f7f7f7' : '#111111');
             const icon = document.getElementById('appIcon');
             const manifest = document.getElementById('appManifest');
             if (icon) icon.href = `icon-${isLight ? 'light' : 'dark'}.png`;
@@ -4224,36 +4222,33 @@
         /* =========================================================
          *  FILE INPUT & THUMBNAILS
          * ========================================================= */
-        function handleFiles(files) {
+        async function handleFiles(files) {
             const list = Array.from(files || []).filter(f => f && f.type && f.type.startsWith('image/'));
-            if (list.length === 0) return;
+            if (!list.length) return;
             setLoading(true);
-            let loaded = 0;
-            const newIds = [];
-            list.forEach(file => {
+            const decoded = await Promise.all(list.map(file => new Promise(resolve => {
                 const reader = new FileReader();
-                reader.onload = (e) => {
+                reader.onerror = reader.onabort = () => resolve(null);
+                reader.onload = event => {
                     const img = new Image();
-                    img.onload = () => {
-                        const baseName = file.name.replace(/\.[^/.]+$/, '') || 'image';
-                        const newItem = normalizeItem({ name: baseName }, img);
-                        imagesData.push(newItem);
-                        newIds.push(newItem.id);
-                        loaded++;
-                        if (loaded === list.length) {
-                            setLoading(false);
-                            setActiveImage(newIds[newIds.length - 1]);
-                            saveLocalState();
-                        }
-                    };
-                    img.onerror = () => {
-                        loaded++;
-                        if (loaded === list.length) setLoading(false);
-                    };
-                    img.src = e.target.result;
+                    img.onerror = () => resolve(null);
+                    img.onload = () => resolve({ file, img });
+                    img.src = event.target.result;
                 };
                 reader.readAsDataURL(file);
+            })));
+            const added = decoded.filter(Boolean);
+            setLoading(false);
+            if (added.length < list.length) showToast(getLang() === 'fr' ? 'Certaines images sont illisibles.' : 'Some images could not be read.');
+            if (!added.length) return;
+            const newIds = added.map(({ file, img }) => {
+                const baseName = file.name.replace(/\.[^/.]+$/, '') || 'image';
+                const item = normalizeItem({ name: baseName }, img);
+                imagesData.push(item);
+                return item.id;
             });
+            setActiveImage(newIds[newIds.length - 1]);
+            saveLocalState();
         }
 
         function updateThumbnails() {
@@ -4784,7 +4779,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('studioTheme') || localStorage.getItem('omegaHubTheme') || 'dark';
+            const savedTheme = (localStorage.getItem('omegaHubTheme') || localStorage.getItem('studioTheme')) || localStorage.getItem('omegaHubTheme') || 'dark';
             applyTheme(savedTheme);
             setStageBg(localStorage.getItem('studioStageBg') || 'checker');
             setLanguage(getLang());

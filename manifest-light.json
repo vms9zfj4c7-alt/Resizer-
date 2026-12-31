@@ -1,9 +1,15 @@
 {
-  "name": "Nova Suite",
-  "short_name": "Nova",
+  "name": "Resizer",
+  "short_name": "Resizer",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#e0e7ff",
-  "theme_color": "#e0e7ff",
-  "icons": [{ "src": "icon-light.png", "sizes": "512x512", "type": "image/png" }]
+  "background_color": "#f7f7f7",
+  "theme_color": "#f7f7f7",
+  "icons": [
+    {
+      "src": "icon-light.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

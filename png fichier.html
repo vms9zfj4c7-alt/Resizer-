@@ -3,58 +3,57 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Studio PNG">
+    <meta name="apple-mobile-web-app-title" content="Détourage PNG">
     <meta name="theme-color" id="themeColorMeta" content="#09090b">
-    <title>Studio PNG - Suppression de fond automatique</title>
+    <title>Suppression de fond</title>
     <meta name="description"
         content="Supprimez automatiquement le fond de vos images en un instant. Export PNG transparent haute qualité et accès direct à l'éditeur manuel complet.">
     <link rel="icon" id="appIcon" type="image/png" href="icon-dark.png">
     <link rel="apple-touch-icon" href="icon-dark.png">
     <link rel="manifest" id="appManifest" href="manifest-dark.json">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="assets/vendor/jszip.min.js"></script>
+    <script src="assets/vendor/FileSaver.min.js"></script>
+    <script src="assets/vendor/localforage.min.js"></script>
     <style>
         :root {
-            --bg-body: #09090b;
-            --bg-card: rgba(30, 41, 59, 0.72);
-            --bg-card-solid: #161e2e;
-            --bg-panel-inner: rgba(255, 255, 255, 0.045);
-            --primary: #a855f7;
-            --primary-glow: rgba(168, 85, 247, 0.35);
-            --accent: #2dd4bf;
-            --accent-glow: rgba(45, 212, 191, 0.3);
-            --danger: #f43f5e;
-            --text: #f8fafc;
-            --text-muted: #94a3b8;
-            --border: rgba(255, 255, 255, 0.1);
-            --border-strong: rgba(255, 255, 255, 0.18);
-            --bg-stage: #111827;
-            --checker-color: rgba(255, 255, 255, 0.065);
-            --shadow-card: 0 18px 44px -12px rgba(0, 0, 0, 0.5);
+            --bg-body: #090909;
+            --bg-card: rgba(40, 40, 40,  0.72);
+            --bg-card-solid: #1d1d1d;
+            --bg-panel-inner: rgba(255, 255, 255,  0.045);
+            --primary: #727272;
+            --primary-glow: rgba(114, 114, 114,  0.35);
+            --accent: #afafaf;
+            --accent-glow: rgba(175, 175, 175,  0.3);
+            --danger: #686868;
+            --text: #fafafa;
+            --text-muted: #a1a1a1;
+            --border: rgba(255, 255, 255,  0.1);
+            --border-strong: rgba(255, 255, 255,  0.18);
+            --bg-stage: #181818;
+            --checker-color: rgba(255, 255, 255,  0.065);
+            --shadow-card: 0 18px 44px -12px rgba(0, 0, 0,  0.5);
         }
 
         [data-theme="light"] {
-            --bg-body: #e0e7ff;
-            --bg-card: rgba(255, 255, 255, 0.84);
+            --bg-body: #e7e7e7;
+            --bg-card: rgba(255, 255, 255,  0.84);
             --bg-card-solid: #ffffff;
-            --bg-panel-inner: rgba(15, 23, 42, 0.045);
-            --primary: #9333ea;
-            --primary-glow: rgba(147, 51, 234, 0.25);
-            --accent: #0d9488;
-            --accent-glow: rgba(13, 148, 136, 0.22);
-            --danger: #e11d48;
-            --text: #0f172a;
-            --text-muted: #64748b;
-            --border: rgba(15, 23, 42, 0.1);
-            --border-strong: rgba(15, 23, 42, 0.2);
-            --bg-stage: #cbd5e1;
-            --checker-color: rgba(15, 23, 42, 0.08);
-            --shadow-card: 0 18px 44px -14px rgba(30, 41, 59, 0.18);
+            --bg-panel-inner: rgba(23, 23, 23,  0.045);
+            --primary: #555555;
+            --primary-glow: rgba(85, 85, 85,  0.25);
+            --accent: #767676;
+            --accent-glow: rgba(118, 118, 118,  0.22);
+            --danger: #4a4a4a;
+            --text: #171717;
+            --text-muted: #727272;
+            --border: rgba(23, 23, 23,  0.1);
+            --border-strong: rgba(23, 23, 23,  0.2);
+            --bg-stage: #d4d4d4;
+            --checker-color: rgba(23, 23, 23,  0.08);
+            --shadow-card: 0 18px 44px -14px rgba(40, 40, 40,  0.18);
         }
 
         * {
@@ -72,9 +71,7 @@
         body {
             font-family: 'Outfit', system-ui, -apple-system, sans-serif;
             background-color: var(--bg-body);
-            background-image:
-                radial-gradient(circle at 15% 15%, rgba(45, 212, 191, 0.12), transparent 32%),
-                radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.14), transparent 32%);
+            background-image: none;
             background-attachment: fixed;
             color: var(--text);
             padding: max(14px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
@@ -298,7 +295,7 @@
             height: 82px;
             border-radius: 24px;
             margin: 0 auto 22px;
-            background: linear-gradient(135deg, rgba(45, 212, 191, 0.16), rgba(168, 85, 247, 0.16));
+            background: linear-gradient(135deg, rgba(175, 175, 175,  0.16), rgba(114, 114, 114,  0.16));
             border: 1px solid var(--border-strong);
             color: var(--accent);
             display: flex;
@@ -328,8 +325,8 @@
             gap: 9px;
             padding: 13px 26px;
             border-radius: 14px;
-            background: linear-gradient(135deg, var(--accent), #0ea5e9);
-            color: #021614;
+            background: linear-gradient(135deg, var(--accent), #8a8a8a);
+            color: #121212;
             font-weight: 800;
             font-size: 0.95rem;
             box-shadow: 0 8px 24px var(--accent-glow);
@@ -385,7 +382,7 @@
         }
 
         .stage.bg-dark {
-            background-color: #0f172a;
+            background-color: #171717;
             background-image: none;
         }
 
@@ -444,8 +441,8 @@
             bottom: 0;
             left: var(--split);
             width: 2px;
-            background: rgba(255, 255, 255, 0.95);
-            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 0 16px rgba(0, 0, 0, 0.45);
+            background: rgba(255, 255, 255,  0.95);
+            box-shadow: 0 0 0 1px rgba(0, 0, 0,  0.5), 0 0 16px rgba(0, 0, 0,  0.45);
             transform: translateX(-1px);
             display: none;
             cursor: ew-resize;
@@ -465,8 +462,8 @@
             height: 38px;
             border-radius: 50%;
             background: #ffffff;
-            color: #0f172a;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            color: #171717;
+            box-shadow: 0 6px 20px rgba(0, 0, 0,  0.4);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -480,9 +477,9 @@
             border-radius: 99px;
             font-size: 0.72rem;
             font-weight: 700;
-            background: rgba(15, 23, 42, 0.82);
-            color: #f8fafc;
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(23, 23, 23,  0.82);
+            color: #fafafa;
+            border: 1px solid rgba(255, 255, 255,  0.16);
             backdrop-filter: blur(8px);
             display: none;
             pointer-events: none;
@@ -544,7 +541,7 @@
             width: 22px;
             height: 22px;
             border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.35);
+            border: 2px solid rgba(255, 255, 255,  0.35);
             cursor: pointer;
             padding: 0;
             transition: transform 0.15s, border-color 0.15s;
@@ -561,23 +558,23 @@
         }
 
         .bg-swatch.sw-checker {
-            background-color: #334155;
+            background-color: #3f3f3f;
             background-image:
-                linear-gradient(45deg, #64748b 25%, transparent 25%),
-                linear-gradient(-45deg, #64748b 25%, transparent 25%),
-                linear-gradient(45deg, transparent 75%, #64748b 75%),
-                linear-gradient(-45deg, transparent 75%, #64748b 75%);
+                linear-gradient(45deg, #727272 25%, transparent 25%),
+                linear-gradient(-45deg, #727272 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #727272 75%),
+                linear-gradient(-45deg, transparent 75%, #727272 75%);
             background-size: 8px 8px;
             background-position: 0 0, 0 4px, 4px -4px, -4px 0;
         }
 
         .bg-swatch.sw-dark {
-            background: #0f172a;
+            background: #171717;
         }
 
         .bg-swatch.sw-light {
             background: #ffffff;
-            border-color: rgba(15, 23, 42, 0.25);
+            border-color: rgba(23, 23, 23,  0.25);
         }
 
         .bg-swatch.sw-green {
@@ -623,14 +620,14 @@
         .floating-pill-btn.active {
             background: var(--accent);
             border-color: transparent;
-            color: #021614;
+            color: #121212;
         }
 
         /* STAGE LOADER */
         .stage-loader {
             position: absolute;
             inset: 0;
-            background: rgba(9, 9, 11, 0.72);
+            background: rgba(9, 9, 9,  0.72);
             backdrop-filter: blur(6px);
             display: none;
             flex-direction: column;
@@ -638,7 +635,7 @@
             justify-content: center;
             gap: 14px;
             z-index: 60;
-            color: #f8fafc;
+            color: #fafafa;
         }
 
         .stage-loader.active {
@@ -649,7 +646,7 @@
             width: 30px;
             height: 30px;
             border-radius: 50%;
-            border: 3px solid rgba(255, 255, 255, 0.2);
+            border: 3px solid rgba(255, 255, 255,  0.2);
             border-top-color: var(--accent);
             animation: spin 0.75s linear infinite;
         }
@@ -669,7 +666,7 @@
             width: 220px;
             height: 6px;
             border-radius: 99px;
-            background: rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255,  0.16);
             overflow: hidden;
             display: none;
         }
@@ -738,7 +735,7 @@
         .seg-btn.active {
             background: var(--bg-card-solid);
             color: var(--accent);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 2px 8px rgba(0, 0, 0,  0.18);
         }
 
         .inline-slider {
@@ -753,7 +750,7 @@
         .inline-slider input[type="range"] {
             width: 115px;
             height: 5px;
-            background: rgba(148, 163, 184, 0.28);
+            background: rgba(161, 161, 161,  0.28);
             border-radius: 99px;
             appearance: none;
             -webkit-appearance: none;
@@ -768,7 +765,7 @@
             border-radius: 50%;
             background: var(--accent);
             border: 2px solid var(--bg-card-solid);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 2px 6px rgba(0, 0, 0,  0.35);
         }
 
         .inline-slider .val {
@@ -833,7 +830,7 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary), #7c3aed);
+            background: linear-gradient(135deg, var(--primary), #555555);
             color: #ffffff;
             box-shadow: 0 6px 18px var(--primary-glow);
         }
@@ -917,7 +914,7 @@
             position: absolute;
             top: 2px;
             right: 2px;
-            background: rgba(244, 63, 94, 0.92);
+            background: rgba(104, 104, 104,  0.92);
             color: #ffffff;
             border: none;
             border-radius: 50%;
@@ -944,8 +941,8 @@
             height: 36px;
             padding: 0 12px;
             border-radius: 10px;
-            border: 1px solid rgba(244, 63, 94, 0.3);
-            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid rgba(104, 104, 104,  0.3);
+            background: rgba(104, 104, 104,  0.1);
             color: var(--danger);
             font-family: inherit;
             font-size: 0.75rem;
@@ -960,7 +957,7 @@
             inset: 14px;
             border-radius: 26px;
             border: 3px dashed var(--accent);
-            background: rgba(9, 9, 11, 0.8);
+            background: rgba(9, 9, 9,  0.8);
             backdrop-filter: blur(10px);
             display: none;
             align-items: center;
@@ -969,7 +966,7 @@
             gap: 12px;
             z-index: 5000;
             pointer-events: none;
-            color: #f8fafc;
+            color: #fafafa;
             font-size: 1.35rem;
             font-weight: 700;
         }
@@ -993,14 +990,14 @@
         }
 
         .toast-pill {
-            background: rgba(15, 23, 42, 0.94);
-            color: #f8fafc;
-            border: 1px solid rgba(45, 212, 191, 0.45);
+            background: rgba(23, 23, 23,  0.94);
+            color: #fafafa;
+            border: 1px solid rgba(175, 175, 175,  0.45);
             padding: 8px 16px;
             border-radius: 99px;
             font-size: 0.83rem;
             font-weight: 600;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 10px 26px rgba(0, 0, 0,  0.4);
             backdrop-filter: blur(10px);
         }
 
@@ -1215,8 +1212,8 @@
 
         /* GEMINI AI STUDIO MODAL / BOTTOM SHEET */
         .btn-gemini {
-            background: linear-gradient(135deg, rgba(45, 212, 191, 0.16), rgba(168, 85, 247, 0.22));
-            border-color: rgba(45, 212, 191, 0.45);
+            background: linear-gradient(135deg, rgba(175, 175, 175,  0.16), rgba(114, 114, 114,  0.22));
+            border-color: rgba(175, 175, 175,  0.45);
             color: var(--text);
         }
 
@@ -1228,7 +1225,7 @@
         .ai-modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(9, 9, 11, 0.72);
+            background: rgba(9, 9, 9,  0.72);
             backdrop-filter: blur(8px);
             display: none;
             align-items: center;
@@ -1250,7 +1247,7 @@
             border: 1px solid var(--border-strong);
             border-radius: 22px;
             padding: 20px;
-            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
+            box-shadow: 0 24px 64px rgba(0, 0, 0,  0.58);
             display: flex;
             flex-direction: column;
             gap: 14px;
@@ -1311,14 +1308,14 @@
 
         .ai-preset-btn:hover {
             border-color: var(--accent);
-            background: rgba(45, 212, 191, 0.1);
+            background: rgba(175, 175, 175,  0.1);
         }
 
         .ai-preset-btn.analyze-btn {
             grid-column: 1 / -1;
             justify-content: center;
-            background: rgba(45, 212, 191, 0.12);
-            border-color: rgba(45, 212, 191, 0.4);
+            background: rgba(175, 175, 175,  0.12);
+            border-color: rgba(175, 175, 175,  0.4);
             color: var(--accent);
         }
 
@@ -1347,8 +1344,8 @@
             gap: 8px;
             padding: 12px;
             border-radius: 12px;
-            border: 1px solid rgba(45, 212, 191, 0.35);
-            background: rgba(45, 212, 191, 0.08);
+            border: 1px solid rgba(175, 175, 175,  0.35);
+            background: rgba(175, 175, 175,  0.08);
             font-size: 0.85rem;
             line-height: 1.5;
             color: var(--text);
@@ -1364,8 +1361,8 @@
             gap: 6px;
             padding: 11px 12px;
             border-radius: 12px;
-            border: 1px solid rgba(244, 63, 94, 0.4);
-            background: rgba(244, 63, 94, 0.12);
+            border: 1px solid rgba(104, 104, 104,  0.4);
+            background: rgba(104, 104, 104,  0.12);
             font-size: 0.82rem;
             line-height: 1.45;
             color: var(--text);
@@ -1412,6 +1409,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="interface.css">
 </head>
 
 <body>
@@ -1437,7 +1435,7 @@
                             <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
                         </svg>
                     </span>
-                    <span class="brand-title">Studio PNG</span>
+                    <span class="brand-title">Détourage PNG</span>
                 </button>
                 <div class="image-meta" id="imageMeta"></div>
             </div>
@@ -1914,7 +1912,7 @@
             const svg = document.getElementById('themeIconSvg');
             if (svg) svg.innerHTML = isLight ? SUN_SVG : MOON_SVG;
             const metaColor = document.getElementById('themeColorMeta');
-            if (metaColor) metaColor.setAttribute('content', isLight ? '#e0e7ff' : '#09090b');
+            if (metaColor) metaColor.setAttribute('content', isLight ? '#f7f7f7' : '#111111');
             const icon = document.getElementById('appIcon');
             const manifest = document.getElementById('appManifest');
             if (icon) icon.href = `icon-${isLight ? 'light' : 'dark'}.png`;
@@ -3068,43 +3066,34 @@
             }
         }
 
-        function handleFiles(files) {
+        async function handleFiles(files) {
             const list = Array.from(files || []).filter(f => f && f.type && f.type.startsWith('image/'));
-            if (list.length === 0) return;
-
-            let loaded = 0;
-            const added = [];
-            list.forEach(file => {
+            if (!list.length) return;
+            
+            const decoded = await Promise.all(list.map(file => new Promise(resolve => {
                 const reader = new FileReader();
-                reader.onload = (e) => {
+                reader.onerror = reader.onabort = () => resolve(null);
+                reader.onload = event => {
                     const img = new Image();
-                    img.onload = () => {
-                        const item = {
-                            id: Math.random().toString(36).slice(2, 11),
-                            name: file.name.replace(/\.[^/.]+$/, '') || 'image',
-                            sourceImg: img,
-                            resultCanvas: null,
-                            blob: null,
-                            url: null,
-                            outWidth: img.width,
-                            outHeight: img.height,
-                            engineUsed: null,
-                            borderInfo: null
-                        };
-                        items.push(item);
-                        added.push(item);
-                        loaded++;
-                        if (loaded === list.length) {
-                            // Activate newest first, then process remaining in background
-                            setActiveImage(added[added.length - 1].id);
-                            added.slice(0, -1).forEach(it => processItem(it));
-                        }
-                    };
-                    img.onerror = () => { loaded++; };
-                    img.src = e.target.result;
+                    img.onerror = () => resolve(null);
+                    img.onload = () => resolve({ file, img });
+                    img.src = event.target.result;
                 };
                 reader.readAsDataURL(file);
-            });
+            })));
+            const added = decoded.filter(Boolean);
+            
+            if (added.length < list.length) showToast(getLang() === 'fr' ? 'Certaines images sont illisibles.' : 'Some images could not be read.');
+            if (!added.length) return;
+            const newItems = added.map(({ file, img }) => ({
+                id: Math.random().toString(36).slice(2, 11),
+                name: file.name.replace(/\.[^/.]+$/, '') || 'image',
+                sourceImg: img, resultCanvas: null, blob: null, url: null,
+                outWidth: img.width, outHeight: img.height, engineUsed: null, borderInfo: null
+            }));
+            items.push(...newItems);
+            setActiveImage(newItems[newItems.length - 1].id);
+            newItems.slice(0, -1).forEach(item => processItem(item));
         }
 
         function updateThumbnails() {
@@ -3754,7 +3743,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            applyTheme(localStorage.getItem('studioTheme') || localStorage.getItem('omegaHubTheme') || 'dark');
+            applyTheme((localStorage.getItem('omegaHubTheme') || localStorage.getItem('studioTheme')) || localStorage.getItem('omegaHubTheme') || 'dark');
             setStageBg(localStorage.getItem('studioStageBg') || 'checker');
             setLanguage(getLang());
             bindEvents();

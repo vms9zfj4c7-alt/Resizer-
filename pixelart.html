@@ -3,54 +3,51 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Pixel Scanner OMEGA - Game Boy Edition</title>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@300;600;800&display=swap"
-    rel="stylesheet">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pixel art</title>
   <link rel="icon" id="appIcon" type="image/png" href="icon-dark.png">
   <link rel="apple-touch-icon" href="icon-dark.png">
   <link rel="manifest" id="appManifest" href="manifest-dark.json">
 
   <!-- GIF Export Library (Local) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
+  <script src="assets/vendor/gif.js"></script>
   <!-- Worker loaded dynamically -->
 
 
   <style>
     :root {
       /* DARK THEME (DEFAULT) */
-      --bg-body: #09090b;
-      --primary: #8b5cf6;
-      --primary-glow: rgba(139, 92, 246, 0.4);
-      --accent: #10b981;
+      --bg-body: #090909;
+      --primary: #717171;
+      --primary-glow: rgba(113, 113, 113,  0.4);
+      --accent: #919191;
 
-      --device-body: #1e293b;
+      --device-body: #282828;
       /* Sleek Slate Gray */
-      --device-face: #334155;
-      --screen-border: #020617;
+      --device-face: #3f3f3f;
+      --screen-border: #060606;
 
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --btn-on: #475569;
-      --btn-active: #64748b;
+      --text-main: #fafafa;
+      --text-muted: #a1a1a1;
+      --btn-on: #535353;
+      --btn-active: #727272;
     }
 
     [data-theme="light"] {
-      --bg-body: #f1f5f9;
-      --primary: #7c3aed;
-      --primary-glow: rgba(124, 58, 237, 0.3);
-      --accent: #059669;
+      --bg-body: #f4f4f4;
+      --primary: #555555;
+      --primary-glow: rgba(85, 85, 85,  0.3);
+      --accent: #747474;
 
-      --device-body: #e2e8f0;
+      --device-body: #e7e7e7;
       /* Clean light gray */
-      --device-face: #f8fafc;
-      --screen-border: #0f172a;
+      --device-face: #fafafa;
+      --screen-border: #171717;
 
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --btn-on: #cbd5e1;
-      --btn-active: #94a3b8;
+      --text-main: #171717;
+      --text-muted: #727272;
+      --btn-on: #d4d4d4;
+      --btn-active: #a1a1a1;
     }
 
     * {
@@ -61,9 +58,7 @@
     body {
       font-family: 'Outfit', 'Press Start 2P', system-ui, sans-serif;
       background-color: var(--bg-body);
-      background-image:
-        radial-gradient(circle at 10% 20%, var(--primary-glow), transparent 25%),
-        radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.15), transparent 25%);
+      background-image: none;
       color: var(--text-main);
       margin: 0;
       min-height: 100vh;
@@ -99,8 +94,8 @@
     }
 
     .header-btn {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255,  0.05);
+      border: 1px solid rgba(255, 255, 255,  0.1);
       color: var(--text-main);
       width: 36px;
       height: 36px;
@@ -115,12 +110,12 @@
     }
 
     .header-btn:hover {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255,  0.1);
     }
 
     [data-theme="light"] .header-btn {
-      border-color: rgba(0, 0, 0, 0.1);
-      background: rgba(0, 0, 0, 0.05);
+      border-color: rgba(0, 0, 0,  0.1);
+      background: rgba(0, 0, 0,  0.05);
     }
 
 
@@ -131,9 +126,9 @@
       max-width: 420px;
       border-radius: 30px;
       padding: 30px;
-      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0,  0.4);
       position: relative;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255,  0.05);
       transition: background 0.3s;
       display: flex;
       flex-direction: column;
@@ -142,8 +137,8 @@
     }
 
     [data-theme="light"] .device-frame {
-      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
-      border: 1px solid rgba(0, 0, 0, 0.05);
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0,  0.1);
+      border: 1px solid rgba(0, 0, 0,  0.05);
     }
 
     /* SCREEN AREA */
@@ -153,7 +148,7 @@
       aspect-ratio: 1.1/1;
       border-radius: 12px;
       padding: 20px 20px 40px 20px;
-      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.3);
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0,  0.3);
       position: relative;
       display: flex;
       align-items: center;
@@ -176,7 +171,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+      background: linear-gradient(rgba(16, 16, 16,  0) 50%, rgba(0, 0, 0,  0.25) 50%), linear-gradient(90deg, rgba(54, 54, 54,  0.06), rgba(182, 182, 182,  0.02), rgba(18, 18, 18,  0.06));
       background-size: 100% 2px, 3px 100%;
       pointer-events: none;
       opacity: 0.3;
@@ -198,7 +193,7 @@
       font-weight: 800;
       letter-spacing: 2px;
       font-size: 10px;
-      color: rgba(255, 255, 255, 0.3);
+      color: rgba(255, 255, 255,  0.3);
       pointer-events: none;
     }
 
@@ -288,12 +283,12 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 4px 6px rgba(0, 0, 0,  0.1);
     }
 
     .btn-action:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 6px 12px rgba(0, 0, 0,  0.2);
       filter: brightness(1.1);
     }
 
@@ -324,14 +319,14 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
-      background: var(--bg-card, rgba(0, 0, 0, 0.05));
+      background: var(--bg-card, rgba(0, 0, 0,  0.05));
       padding: 20px;
       border-radius: 20px;
-      border: 1px solid rgba(128, 128, 128, 0.1);
+      border: 1px solid rgba(128, 128, 128,  0.1);
     }
 
     [data-theme="dark"] .settings-panel {
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255,  0.03);
     }
 
     .setting-row {
@@ -357,7 +352,7 @@
       appearance: none;
       width: 100%;
       height: 6px;
-      background: rgba(128, 128, 128, 0.2);
+      background: rgba(128, 128, 128,  0.2);
       border-radius: 4px;
       outline: none;
     }
@@ -386,7 +381,7 @@
       border-radius: 50%;
       border: none;
       background: var(--btn-on);
-      color: #fff;
+      color: #ffffff;
       font-weight: 800;
       font-size: 16px;
       cursor: pointer;
@@ -394,7 +389,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+      box-shadow: 0 4px 0 rgba(0, 0, 0,  0.1);
     }
 
     .btn-round.primary {
@@ -403,7 +398,7 @@
 
     .btn-round:active {
       transform: translateY(4px);
-      box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+      box-shadow: 0 0 0 rgba(0, 0, 0,  0);
     }
 
     .btn-round:disabled {
@@ -444,17 +439,17 @@
     .led {
       width: 6px;
       height: 6px;
-      background: #333;
+      background: #333333;
       border-radius: 50%;
       position: absolute;
       top: 20px;
       left: 20px;
-      box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.5);
+      box-shadow: inset 1px 1px 2px rgba(0, 0, 0,  0.5);
     }
 
     .led.on {
-      background: #10b981;
-      box-shadow: 0 0 10px #10b981;
+      background: #919191;
+      box-shadow: 0 0 10px #919191;
     }
 
     /* TOOLTIPS */
@@ -462,7 +457,7 @@
       display: inline-flex;
       width: 14px;
       height: 14px;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255,  0.2);
       color: white;
       border-radius: 50%;
       font-size: 9px;
@@ -470,7 +465,7 @@
       justify-content: center;
       cursor: help;
       position: relative;
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255,  0.4);
       margin-left: 2px;
       vertical-align: middle;
     }
@@ -481,7 +476,7 @@
       bottom: 120%;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(0, 0, 0, 0.9);
+      background: rgba(0, 0, 0,  0.9);
       color: white;
       padding: 5px 8px;
       border-radius: 4px;
@@ -492,16 +487,17 @@
       border: 1px solid var(--primary);
     }
   </style>
+    <link rel="stylesheet" href="interface.css">
 </head>
 
 <body>
 
   <header>
-    <div class="logo-text">OMEGA PIXEL</div>
+    <div class="logo-text">PIXEL ART</div>
     <div class="header-controls">
-      <a href="index.html" class="header-btn" title="Retour accueil">🏠</a>
-      <button class="header-btn" id="langBtn" onclick="toggleLanguage()">🇫🇷</button>
-      <button class="header-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+      <a href="index.html" class="header-btn" title="Retour accueil">⌂</a>
+      <button class="header-btn" id="langBtn" onclick="toggleLanguage()">FR</button>
+      <button class="header-btn" id="themeBtn" onclick="toggleTheme()">◐</button>
     </div>
   </header>
 
@@ -513,11 +509,11 @@
         <canvas id="c"></canvas>
         <div id="placeholder"
           style="position:absolute; color:#555; font-size:10px; text-transform:uppercase; letter-spacing:1px; text-align:center;">
-          <span style="font-size:20px; display:block; margin-bottom:5px;">📂</span>
+          <span style="font-size:20px; display:block; margin-bottom:5px;">▱</span>
           <span data-i18n="screenText" style="white-space:pre-line">DROP IMAGE</span>
         </div>
       </div>
-      <div class="screen-logo">OMEGA</div>
+      <div class="screen-logo">PIXEL ART</div>
     </div>
 
     <div class="controls-area">
@@ -562,12 +558,12 @@
     <div id="resultsPanel">
       <div style="display: flex; gap: 15px;">
         <button class="btn-action large-btn" onclick="triggerDownload()" style="flex:1; border-radius:16px;">
-          <span style="font-size: 1.2rem;">💾</span> SAVE
+          <span style="font-size: 1.2rem;">↓</span> SAVE
         </button>
 
         <button class="btn-action large-btn" onclick="exportGIF()"
-          style="flex:1; border-radius:16px; background:#e11d48;">
-          <span style="font-size: 1.2rem;">🎬</span> GIF
+          style="flex:1; border-radius:16px; background:#4a4a4a;">
+          <span style="font-size: 1.2rem;">▷</span> GIF
         </button>
       </div>
 
@@ -622,36 +618,36 @@
 
   <script>
     // --- GLOBAL VARS ---
-    let currentLang = localStorage.getItem('omegaLang') || 'fr';
+    let currentLang = localStorage.getItem('omegaLang') === 'en' ? 'en' : 'fr';
     const translations = {
       fr: {
-        title: "PIXEL SCANNER OMEGA",
+        title: "PIXEL ART",
         detecting: "Détection...",
         screenText: "GLISSEZ UNE IMAGE\nOU COLLEZ (CTRL+V)",
-        camBtn: "📷 PHOTO",
-        fileBtn: "📂 FICHIER",
+        camBtn: " PHOTO",
+        fileBtn: "▱ FICHIER",
         resetBtn: "RESET",
-        downloadBtn: "💾 SAUVEGARDER",
-        deviceAndroid: "ANDROID 🤖",
-        deviceIOS: "iOS 🍎",
-        deviceMac: "MAC 🖥️",
-        deviceWin: "WINDOWS 💻",
+        downloadBtn: "↓ SAUVEGARDER",
+        deviceAndroid: "ANDROID ",
+        deviceIOS: "iOS ",
+        deviceMac: "MAC ",
+        deviceWin: "WINDOWS ",
         deviceUnknown: "INCONNU",
         actionTouch: "Appuyez pour sélectionner",
         actionDrag: "Glissez ou Collez"
       },
       en: {
-        title: "PIXEL SCANNER OMEGA",
+        title: "PIXEL ART",
         detecting: "Detecting...",
         screenText: "DROP AN IMAGE\nOR PASTE (CTRL+V)",
-        camBtn: "📷 PHOTO",
-        fileBtn: "📂 FILE",
+        camBtn: " PHOTO",
+        fileBtn: "▱ FILE",
         resetBtn: "RESET",
-        downloadBtn: "💾 SAVE",
-        deviceAndroid: "ANDROID 🤖",
-        deviceIOS: "iOS 🍎",
-        deviceMac: "MAC 🖥️",
-        deviceWin: "WINDOWS 💻",
+        downloadBtn: "↓ SAVE",
+        deviceAndroid: "ANDROID ",
+        deviceIOS: "iOS ",
+        deviceMac: "MAC ",
+        deviceWin: "WINDOWS ",
         deviceUnknown: "UNKNOWN",
         actionTouch: "Tap to select",
         actionDrag: "Drop or Paste"
@@ -671,21 +667,21 @@
       const isDark = body.getAttribute('data-theme') === 'dark';
       const newTheme = isDark ? 'light' : 'dark';
       body.setAttribute('data-theme', newTheme);
-      btn.innerText = isDark ? '☀️' : '🌙';
+      btn.innerText = isDark ? '☼' : '◐';
       localStorage.setItem('omegaHubTheme', newTheme);
       updateFavicon(newTheme);
     }
 
     function toggleLanguage() {
       currentLang = currentLang === 'fr' ? 'en' : 'fr';
-      localStorage.setItem('omegaLang', currentLang);
+      localStorage.setItem('omegaLang', currentLang); localStorage.setItem('studioLang', currentLang); document.documentElement.lang = currentLang;
       updateUI();
       // Reload to refresh localized placeholder references
       location.reload();
     }
 
     function updateUI() {
-      document.getElementById('langBtn').innerText = currentLang === 'fr' ? '🇫🇷' : '🇬🇧';
+      document.getElementById('langBtn').innerText = currentLang === 'fr' ? 'FR' : 'EN';
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -699,7 +695,7 @@
     const savedTheme = localStorage.getItem('omegaHubTheme');
     if (savedTheme) {
       document.body.setAttribute('data-theme', savedTheme);
-      document.getElementById('themeBtn').innerText = savedTheme === 'light' ? '☀️' : '🌙';
+      document.getElementById('themeBtn').innerText = savedTheme === 'light' ? '☼' : '◐';
       updateFavicon(savedTheme);
     } else {
       document.body.setAttribute('data-theme', 'dark');
@@ -713,12 +709,12 @@
       const badge = document.getElementById('deviceBadge');
 
       const t = translations[currentLang];
-      let type = t.deviceUnknown; let color = "#a855f7";
+      let type = t.deviceUnknown; let color = "#888888";
 
-      if (/Android/i.test(ua)) { type = t.deviceAndroid; color = "#10b981"; }
-      else if (/iPhone|iPad|iPod/i.test(ua)) { type = t.deviceIOS; color = "#ef4444"; }
-      else if (/Macintosh/i.test(ua)) { type = t.deviceMac; color = "#f472b6"; }
-      else if (/Windows/i.test(ua)) { type = t.deviceWin; color = "#3b82f6"; }
+      if (/Android/i.test(ua)) { type = t.deviceAndroid; color = "#888888"; }
+      else if (/iPhone|iPad|iPod/i.test(ua)) { type = t.deviceIOS; color = "#888888"; }
+      else if (/Macintosh/i.test(ua)) { type = t.deviceMac; color = "#888888"; }
+      else if (/Windows/i.test(ua)) { type = t.deviceWin; color = "#888888"; }
 
       if (badge) {
         badge.innerText = type;
@@ -974,7 +970,7 @@
       const h = img.height;
       const targetWidth = parseInt(document.getElementById('sizeRange').value) || 64;
       const scale = targetWidth / w;
-      const targetHeight = Math.floor(h * scale);
+      const targetHeight = Math.max(1, Math.min(2048, Math.floor(h * scale)));
 
       canvas.width = targetWidth * 4;
       canvas.height = targetHeight * 4;
@@ -1076,10 +1072,7 @@
           if (colorIdx === -1) {
             // Re-quantize on the fly
             const avg = (p.r + p.g + p.b) / 3;
-            if (avg > 64) colorIdx = 1;
-            if (avg > 128) colorIdx = 2;
-            if (avg > 192) colorIdx = 3;
-            else colorIdx = 0;
+            colorIdx = avg > 192 ? 3 : avg > 128 ? 2 : avg > 64 ? 1 : 0;
             // Update pixel for future
             p.colorIndex = colorIdx;
           }
@@ -1122,17 +1115,7 @@
     async function exportGIF() {
       if (pixels.length === 0) { alert("Scannez une image d'abord !"); return; }
 
-      // Load worker from CDN to Blob to avoid Cross-Origin Worker issues on GitHub Pages
-      let workerUrl = '';
-      try {
-        const resp = await fetch('https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js');
-        if (!resp.ok) throw new Error("Network response was not ok");
-        const blob = await resp.blob();
-        workerUrl = URL.createObjectURL(blob);
-      } catch (e) {
-        console.error("Failed to load generic worker, falling back to local if available", e);
-        workerUrl = 'assets/vendor/gif.worker.js';
-      }
+      const workerUrl = 'assets/vendor/gif.worker.js';
 
       const gif = new GIF({
         workers: 2,
@@ -1142,33 +1125,24 @@
         workerScript: workerUrl
       });
 
-      // Add Frames (Simulate Scan Animation?)
-      // Let's add the final image as frame 1
-      gif.addFrame(canvas, { delay: 2000 });
-
-      // Maybe add a blink effect or 'Scanning' text?
-      // Let's just export the static for now as per "Animation scan" request implies capturing the process
-      // But capturing the process post-facto is hard unless we replay it.
-      // Let's Replay Render for GIF!
-
       // Clear
       const buffer = document.createElement('canvas');
       buffer.width = canvas.width; buffer.height = canvas.height;
       const bctx = buffer.getContext('2d');
 
-      bctx.fillStyle = currentPalette[0];
+      bctx.fillStyle = currentPalette === 'normal' ? '#000' : currentPalette[0];
       bctx.fillRect(0, 0, buffer.width, buffer.height);
 
       // Frame 1: Blank
       gif.addFrame(bctx, { delay: 200, copy: true });
 
       // Frame 2-5: Progressive rendering
-      const batchSize = Math.floor(pixels.length / 5);
+      const batchSize = Math.ceil(pixels.length / 5);
       for (let i = 1; i <= 5; i++) {
         const end = Math.min(i * batchSize, pixels.length);
         for (let j = (i - 1) * batchSize; j < end; j++) {
           const p = pixels[j];
-          bctx.fillStyle = currentPalette[p.colorIndex];
+          bctx.fillStyle = currentPalette === 'normal' ? `rgb(${p.r},${p.g},${p.b})` : currentPalette[p.colorIndex];
           bctx.fillRect(p.x, p.y, g_pixelSize, g_pixelSize);
         }
         gif.addFrame(bctx, { delay: 150, copy: true });
@@ -1193,7 +1167,7 @@
     btnScan.onclick = () => { y = 0; cancelAnimationFrame(anim); scan(); };
     function triggerDownload() {
       vibe();
-      const a = document.createElement('a'); a.download = 'omega-pixel.png';
+      const a = document.createElement('a'); a.download = 'pixel-art.png';
       a.href = canvas.toDataURL(); a.click();
     }
     btnDownload.onclick = triggerDownload;

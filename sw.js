@@ -1,64 +1,47 @@
-const CACHE_NAME = 'omega-suite-v10'; // Bump version to force update
-const ASSETS = [
-  './',
-  './index.html',
-  './png%20fichier.html',
-  './png-manuel.html',
-  './firebase-ai-client.js',
-  './pixelart.html',
-  './games.html',
-  './64.html',
-  './dossier.html',
-  './trieur.html',
-  './icon-dark.png',
-  './icon-light.png',
-  './manifest-dark.json',
-  './manifest-light.json',
-  'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js'
+const CACHE_NAME = 'resizer-v11';
+const CORE = [
+  './', './index.html', './interface.css', './tool-utils.js', './png%20fichier.html',
+  './png-manuel.html', './firebase-ai-client.js', './pixelart.html', './games.html',
+  './64.html', './dossier.html', './trieur.html', './unzip.html',
+  './icon-dark.png', './icon-light.png', './manifest-dark.json', './manifest-light.json',
+  './assets/vendor/jszip.min.js',
+  './assets/vendor/FileSaver.min.js',
+  './assets/vendor/gif.js',
+  './assets/vendor/gif.worker.js',
+  './assets/vendor/localforage.min.js',
+  './assets/vendor/exif.js'
 ];
-
-self.addEventListener('install', (event) => {
-  self.skipWaiting(); // Force activation
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      console.log('Omega SW: Caching all assets');
-      return cache.addAll(ASSETS);
-    })
-  );
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(CORE);
+    await self.skipWaiting();
+  })());
 });
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keyList) => {
-      return Promise.all(keyList.map((key) => {
-        if (key !== CACHE_NAME) {
-          console.log('Omega SW: Cleaning old cache', key);
-          return caches.delete(key);
-        }
-      }));
-    })
-  );
-  return self.clients.claim(); // Take control of all pages immediately
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) {
+      if (key !== CACHE_NAME && (key.startsWith('resizer-') || key.startsWith('omega-suite-'))) await caches.delete(key);
+    }
+    await self.clients.claim();
+  })());
 });
-
-self.addEventListener('fetch', (event) => {
-  // Navigation requests: Network first, fall back to cache (ensure fresh index)
-  if (event.request.mode === 'navigate') {
-    event.respondWith(
-      fetch(event.request).catch(() => {
-        return caches.match(event.request);
-      })
-    );
-    return;
-  }
-
-  // Asset requests: Cache first, fall back to network
-  event.respondWith(
-    caches.match(event.request).then((response) => {
-      return response || fetch(event.request);
-    })
-  );
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  // Never cache Firebase calls, user data or unknown external resources.
+  if (url.origin !== self.location.origin) return;
+  if (url.origin === self.location.origin && !url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(event.request);
+    if (event.request.mode !== 'navigate' && cached) return cached;
+    try {
+      const result = await fetch(event.request);
+      if (result.ok) await cache.put(event.request, result.clone()).catch(() => {});
+      return result;
+    } catch (error) {
+      return cached || (event.request.mode === 'navigate' ? await cache.match('./index.html') : null) || Response.error();
+    }
+  })());
 });
