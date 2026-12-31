@@ -3,14 +3,12 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Trieur OMEGA - Mobile Edition</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Trier les photos</title>
 
-    <script src="https://cdn.jsdelivr.net/npm/exif-js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
-
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="assets/vendor/exif.js"></script>
+    <script src="assets/vendor/jszip.min.js"></script>
+    <script src="assets/vendor/FileSaver.min.js"></script>
 
     <link rel="icon" id="appIcon" type="image/png" href="icon-dark.png">
     <link rel="apple-touch-icon" href="icon-dark.png">
@@ -19,29 +17,29 @@
     <style>
         /* --- STYLES GLOBAUX (Identiques au précédent) --- */
         :root {
-            --bg-body: #09090b;
-            --bg-card: rgba(30, 41, 59, 0.7);
-            --bg-input: rgba(15, 23, 42, 0.6);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --primary: #a855f7;
-            --primary-glow: rgba(168, 85, 247, 0.5);
-            --accent: #2dd4bf;
-            --border: rgba(255, 255, 255, 0.1);
-            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            --bg-body: #090909;
+            --bg-card: rgba(40, 40, 40,  0.7);
+            --bg-input: rgba(23, 23, 23,  0.6);
+            --text-main: #fafafa;
+            --text-muted: #a1a1a1;
+            --primary: #727272;
+            --primary-glow: rgba(114, 114, 114,  0.5);
+            --accent: #afafaf;
+            --border: rgba(255, 255, 255,  0.1);
+            --shadow: 0 8px 32px 0 rgba(0, 0, 0,  0.3);
         }
 
         [data-theme="light"] {
-            --bg-body: #e0e7ff;
-            --bg-card: rgba(255, 255, 255, 0.75);
-            --bg-input: rgba(255, 255, 255, 0.9);
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --primary: #6366f1;
-            --primary-glow: rgba(99, 102, 241, 0.4);
-            --accent: #0ea5e9;
-            --border: rgba(0, 0, 0, 0.1);
-            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            --bg-body: #e7e7e7;
+            --bg-card: rgba(255, 255, 255,  0.75);
+            --bg-input: rgba(255, 255, 255,  0.9);
+            --text-main: #282828;
+            --text-muted: #727272;
+            --primary: #6f6f6f;
+            --primary-glow: rgba(111, 111, 111,  0.4);
+            --accent: #8a8a8a;
+            --border: rgba(0, 0, 0,  0.1);
+            --shadow: 0 8px 32px 0 rgba(44, 44, 44,  0.15);
         }
 
         * {
@@ -52,9 +50,7 @@
         body {
             font-family: 'Outfit', system-ui, sans-serif;
             background-color: var(--bg-body);
-            background-image:
-                radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.15), transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(45, 212, 191, 0.15), transparent 25%);
+            background-image: none;
             background-attachment: fixed;
             color: var(--text-main);
             margin: 0;
@@ -87,12 +83,12 @@
         .title-group h1 {
             margin: 0;
             font-size: 2.2rem;
-            background: linear-gradient(135deg, #d8b4fe 0%, #2dd4bf 100%);
+            background: linear-gradient(135deg, #c1c1c1 0%, #afafaf 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             font-weight: 800;
             letter-spacing: -1px;
-            filter: drop-shadow(0 0 15px rgba(168, 85, 247, 0.3));
+            filter: drop-shadow(0 0 15px rgba(114, 114, 114,  0.3));
         }
 
         .title-group p {
@@ -110,7 +106,7 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255,  0.05);
             color: var(--text-muted);
         }
 
@@ -239,14 +235,14 @@
             border-radius: 24px;
             padding: 40px 20px;
             text-align: center;
-            background: rgba(139, 92, 246, 0.03);
+            background: rgba(113, 113, 113,  0.03);
             transition: all 0.3s ease;
             cursor: pointer;
         }
 
         .drop-zone:active {
             transform: scale(0.98);
-            background: rgba(139, 92, 246, 0.1);
+            background: rgba(113, 113, 113,  0.1);
         }
 
         .drop-zone span {
@@ -260,17 +256,17 @@
             font-size: 0.8rem;
             color: var(--accent);
             font-weight: 600;
-            background: rgba(45, 212, 191, 0.1);
+            background: rgba(175, 175, 175,  0.1);
             padding: 6px 16px;
             border-radius: 20px;
             display: inline-block;
             margin-top: 15px;
-            border: 1px solid rgba(45, 212, 191, 0.2);
+            border: 1px solid rgba(175, 175, 175,  0.2);
         }
 
         /* BUTTONS */
         .btn-action {
-            background: linear-gradient(135deg, var(--primary), #7c3aed);
+            background: linear-gradient(135deg, var(--primary), #555555);
             color: white;
             border: none;
             padding: 16px;
@@ -318,7 +314,7 @@
             border-radius: 12px;
             border: 2px solid var(--border);
             margin-bottom: 5px;
-            background: #000;
+            background: #000000;
         }
 
         .timeline-label {
@@ -363,9 +359,9 @@
         }
 
         .badge {
-            background: rgba(45, 212, 191, 0.1);
+            background: rgba(175, 175, 175,  0.1);
             color: var(--accent);
-            border: 1px solid rgba(45, 212, 191, 0.2);
+            border: 1px solid rgba(175, 175, 175,  0.2);
             padding: 4px 10px;
             border-radius: 8px;
             font-size: 0.75rem;
@@ -380,12 +376,12 @@
             transform: translateX(-50%);
             width: 90%;
             max-width: 500px;
-            background: rgba(15, 23, 42, 0.95);
+            background: rgba(23, 23, 23,  0.95);
             backdrop-filter: blur(20px);
             border: 1px solid var(--border);
             padding: 10px 10px 10px 25px;
             border-radius: 60px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 20px 50px rgba(0, 0, 0,  0.5);
             display: none;
             justify-content: space-between;
             align-items: center;
@@ -394,7 +390,7 @@
         }
 
         .download-btn {
-            background: linear-gradient(135deg, var(--primary), #7c3aed);
+            background: linear-gradient(135deg, var(--primary), #555555);
             color: white;
             border: none;
             padding: 14px 28px;
@@ -475,6 +471,7 @@
             display: none;
         }
     </style>
+    <link rel="stylesheet" href="interface.css">
 </head>
 
 <body data-theme="dark">
@@ -483,21 +480,21 @@
         <header>
             <div class="title-group">
                 <div style="display:flex; align-items:center; gap: 10px; flex-wrap: wrap;">
-                    <a href="index.html" class="header-btn" title="Home">🏠</a>
+                    <a href="index.html" class="header-btn" title="Home">⌂</a>
 
-                    <h1 data-i18n="title">Trieur OMEGA</h1>
+                    <h1 data-i18n="title">Trier les photos</h1>
                     <span id="deviceBadge" class="device-badge">...</span>
                 </div>
                 <p data-i18n="subtitle">Organisation intelligente par événements</p>
             </div>
             <div class="header-actions">
-                <button class="header-btn lang-btn" id="langBtn" onclick="toggleLanguage()">🇫🇷</button>
-                <button class="header-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+                <button class="header-btn lang-btn" id="langBtn" onclick="toggleLanguage()">FR</button>
+                <button class="header-btn" id="themeBtn" onclick="toggleTheme()">◐</button>
             </div>
         </header>
 
         <div class="config-card">
-            <div class="card-title" data-i18n="configTitle">⚙️ Configuration du Tri</div>
+            <div class="card-title" data-i18n="configTitle">⚙︎ Configuration du Tri</div>
 
             <div class="input-group">
                 <div class="card-header-row" style="margin-bottom:0">
@@ -512,14 +509,14 @@
             </div>
 
             <div class="drop-zone" id="dropZone">
-                <span>📂</span>
+                <span>▱</span>
                 <p data-i18n="dropText">Touchez pour ajouter vos photos</p>
                 <div class="paste-hint" id="pasteHint">...</div>
                 <input type="file" id="fileInput" multiple accept="image/*">
             </div>
 
             <button onclick="processImages()" class="btn-action" id="analyzeBtn">
-                <span data-i18n="btnAnalyze">🔍 Analyser et Trier</span>
+                <span data-i18n="btnAnalyze"> Analyser et Trier</span>
             </button>
         </div>
 
@@ -530,19 +527,19 @@
     <div class="floating-action" id="actionPanel">
         <span style="color: var(--text-main); font-weight:600" id="countLabel">0 Dossiers</span>
         <button class="download-btn" id="zipBtn" onclick="downloadZip()">
-            <span data-i18n="btnDownload">⬇️ Télécharger ZIP</span>
+            <span data-i18n="btnDownload">↓ Télécharger ZIP</span>
         </button>
     </div>
 
     <script>
         // --- 1. LOCALISATION & TRADUCTION ---
-        let currentLang = localStorage.getItem('omegaLang') || 'fr';
+        let currentLang = localStorage.getItem('omegaLang') === 'en' ? 'en' : 'fr';
 
         const translations = {
             fr: {
-                title: "Trieur OMEGA",
+                title: "Trier les photos",
                 subtitle: "Organisation intelligente par événements",
-                configTitle: "⚙️ Configuration du Tri",
+                configTitle: "⚙︎ Configuration du Tri",
                 gapLabel: "Sensibilité de séparation",
                 hours: "heures",
                 gapDesc: "Un nouveau dossier est créé si plus de X heures séparent deux photos.",
@@ -550,30 +547,30 @@
                 dropCount: "fichiers sélectionnés",
                 pasteCtrl: "Ou faites <b>Ctrl + V</b>",
                 pasteCmd: "Ou faites <b>Cmd ⌘ + V</b>",
-                pasteTouch: "👆 Appuyez pour ouvrir",
-                btnAnalyze: "🔍 Analyser et Trier",
-                btnReset: "🔄 Recommencer",
-                btnProcessing: "⏳ Analyse en cours...",
-                btnDownload: "⬇️ Télécharger ZIP",
-                btnZipping: "📦 Compression...",
+                pasteTouch: " Appuyez pour ouvrir",
+                btnAnalyze: " Analyser et Trier",
+                btnReset: "↻ Recommencer",
+                btnProcessing: "… Analyse en cours...",
+                btnDownload: "↓ Télécharger ZIP",
+                btnZipping: "▣ Compression...",
                 btnSuccess: "✅ Succès !",
-                folderTitle: "📁 Dossier",
+                folderTitle: "▱ Dossier",
                 labelName: "Nom du dossier",
                 labelStart: "Début",
                 labelEnd: "Fin",
-                btnView: "👁️ Voir",
+                btnView: " Voir",
                 countFolders: "Dossiers générés",
-                deviceAndroid: "Android 🤖",
-                deviceIOS: "iOS 🍎",
-                deviceWin: "Windows 💻",
-                deviceMac: "Mac 🖥️",
+                deviceAndroid: "Android ",
+                deviceIOS: "iOS ",
+                deviceWin: "Windows ",
+                deviceMac: "Mac ",
                 alertNoFiles: "Veuillez sélectionner des photos !",
                 errorZip: "Erreur lors de la création du ZIP"
             },
             en: {
-                title: "OMEGA Sorter",
+                title: "Sort photos",
                 subtitle: "Smart Event Organization",
-                configTitle: "⚙️ Sorting Configuration",
+                configTitle: "⚙︎ Sorting Configuration",
                 gapLabel: "Split Sensitivity",
                 hours: "hours",
                 gapDesc: "A new folder is created if more than X hours separate two photos.",
@@ -581,23 +578,23 @@
                 dropCount: "files selected",
                 pasteCtrl: "Or press <b>Ctrl + V</b>",
                 pasteCmd: "Or press <b>Cmd ⌘ + V</b>",
-                pasteTouch: "👆 Tap to open",
-                btnAnalyze: "🔍 Analyze & Sort",
-                btnReset: "🔄 Restart",
-                btnProcessing: "⏳ Analyzing...",
-                btnDownload: "⬇️ Download ZIP",
-                btnZipping: "📦 Compressing...",
+                pasteTouch: " Tap to open",
+                btnAnalyze: " Analyze & Sort",
+                btnReset: "↻ Restart",
+                btnProcessing: "… Analyzing...",
+                btnDownload: "↓ Download ZIP",
+                btnZipping: "▣ Compressing...",
                 btnSuccess: "✅ Success!",
-                folderTitle: "📁 Folder",
+                folderTitle: "▱ Folder",
                 labelName: "Folder Name",
                 labelStart: "Start",
                 labelEnd: "End",
-                btnView: "👁️ View",
+                btnView: " View",
                 countFolders: "Folders Generated",
-                deviceAndroid: "Android 🤖",
-                deviceIOS: "iOS 🍎",
-                deviceWin: "Windows 💻",
-                deviceMac: "Mac 🖥️",
+                deviceAndroid: "Android ",
+                deviceIOS: "iOS ",
+                deviceWin: "Windows ",
+                deviceMac: "Mac ",
                 alertNoFiles: "Please select photos first!",
                 errorZip: "Error creating ZIP file",
                 undo: "Undo Last Move"
@@ -647,13 +644,13 @@
 
         function toggleLanguage() {
             currentLang = currentLang === 'fr' ? 'en' : 'fr';
-            localStorage.setItem('omegaLang', currentLang);
+            localStorage.setItem('omegaLang', currentLang); localStorage.setItem('studioLang', currentLang); document.documentElement.lang = currentLang;
             updateUI();
         }
 
         function updateUI() {
             const btn = document.getElementById('langBtn');
-            if (btn) btn.innerText = currentLang === 'fr' ? '🇫🇷' : '🇬🇧';
+            if (btn) btn.innerText = currentLang === 'fr' ? 'FR' : 'EN';
 
             // Update static texts
             document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -678,8 +675,8 @@
             const newTheme = isDark ? 'light' : 'dark';
 
             body.setAttribute('data-theme', newTheme);
-            if (btn) btn.innerText = isDark ? '☀️' : '🌙';
-            localStorage.setItem('sorterOmegaTheme', newTheme);
+            if (btn) btn.innerText = isDark ? '☼' : '◐';
+            localStorage.setItem('sorterOmegaTheme', newTheme); localStorage.setItem('omegaHubTheme', newTheme);
             updateFavicon(newTheme);
         }
 
@@ -696,17 +693,17 @@
             const hint = document.getElementById('pasteHint');
 
             let type = "Web";
-            let color = "#94a3b8";
+            let color = "#aaa";
             let pasteText = t('pasteCtrl'); // Default
 
             if (/Android/i.test(ua)) {
-                type = t('deviceAndroid'); color = "#10b981"; pasteText = t('pasteTouch');
+                type = t('deviceAndroid'); color = "#888888"; pasteText = t('pasteTouch');
             } else if (/iPhone|iPad|iPod/i.test(ua)) {
-                type = t('deviceIOS'); color = "#ef4444"; pasteText = t('pasteTouch');
+                type = t('deviceIOS'); color = "#888888"; pasteText = t('pasteTouch');
             } else if (/Windows/i.test(ua)) {
-                type = t('deviceWin'); color = "#3b82f6";
+                type = t('deviceWin'); color = "#888888";
             } else if (/Macintosh/i.test(ua)) {
-                type = t('deviceMac'); color = "#f472b6"; pasteText = t('pasteCmd');
+                type = t('deviceMac'); color = "#888888"; pasteText = t('pasteCmd');
             }
 
             if (badge) { badge.innerText = type; badge.style.borderColor = color; badge.style.color = color; }
@@ -721,7 +718,7 @@
             const dropZone = document.getElementById('dropZone');
             if (files.length > 0) {
                 dropZone.querySelector('p').innerText = `${files.length} ${t('dropCount')}`;
-                dropZone.querySelector('span').innerText = "📸";
+                dropZone.querySelector('span').innerText = "";
                 draggedFiles = files;
             }
         }
@@ -840,9 +837,9 @@
                 <div class="card-header-row">
                     <div class="card-title" style="color:var(--primary)">${t('folderTitle')} #${index + 1}</div>
                     <div class="meta-badges">
-                        <span class="badge">📅 ${dateNice}</span>
+                        <span class="badge"> ${dateNice}</span>
                         <span class="badge">⌚ ${timeNice}</span>
-                        <span class="badge">📸 ${photos.length}</span>
+                        <span class="badge"> ${photos.length}</span>
                     </div>
                 </div>
 
@@ -995,11 +992,11 @@
 
         // --- INITIALIZATION ---
         window.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('sorterOmegaTheme');
+            const savedTheme = (localStorage.getItem('omegaHubTheme') || localStorage.getItem('sorterOmegaTheme'));
             if (savedTheme) {
                 document.body.setAttribute('data-theme', savedTheme);
                 const btn = document.getElementById('themeBtn');
-                if (btn) btn.innerText = savedTheme === 'light' ? '☀️' : '🌙';
+                if (btn) btn.innerText = savedTheme === 'light' ? '☼' : '◐';
                 updateFavicon(savedTheme);
             }
 

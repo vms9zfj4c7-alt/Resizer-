@@ -1,0 +1,74 @@
+/* Shared visual language. The image editor's color controls, previews and
+   game pieces retain their actual colors; the interface itself is neutral. */
+:root {
+  --ui-background: #f7f7f7;
+  --ui-surface: #fff;
+  --ui-text: #181818;
+  --ui-muted: #595959;
+  --ui-line: #d4d4d4;
+  --ui-action: #202020;
+  --ui-action-text: #fff;
+}
+body:not([data-theme="light"]) {
+  --ui-background: #111;
+  --ui-surface: #1d1d1d;
+  --ui-text: #f5f5f5;
+  --ui-muted: #b8b8b8;
+  --ui-line: #494949;
+  --ui-action: #f0f0f0;
+  --ui-action-text: #151515;
+}
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--ui-background);
+  background-image: none;
+  color: var(--ui-text);
+  accent-color: var(--ui-text);
+  color-scheme: light;
+}
+body:not([data-theme="light"]) { color-scheme: dark; }
+body .device-badge {
+  color: var(--ui-muted) !important;
+  border-color: var(--ui-line) !important;
+  background: var(--ui-surface) !important;
+}
+button, input, select, textarea { font: inherit; }
+button:not(:disabled), a[href], select { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--ui-text);
+  outline-offset: 3px;
+}
+.btn-primary, .download-btn, .zip-btn, .btn-action:not(.btn-secondary),
+.preset-btn:hover, .tool-btn.active, .zoom-btn:hover {
+  background: var(--ui-action);
+  color: var(--ui-action-text);
+  box-shadow: none;
+}
+.btn-primary:hover, .download-btn:hover, .zip-btn:hover { opacity: .84; }
+input, select, textarea { max-width: 100%; }
+img, canvas, video { max-width: 100%; }
+.action-btn, .header-btn, .btn-home { min-width: 40px; min-height: 40px; }
+@media (max-width: 600px) {
+  input:not([type="range"]):not([type="checkbox"]):not([type="color"]), select, textarea {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+  .card, .main-container, #appScreen, header { animation: none !important; opacity: 1 !important; }
+}
+/* Avoid washed-out decorative text gradients on light backgrounds. */
+body .title-group h1, body .logo-text, body .brand-title, body .app-title {
+  color: var(--ui-text);
+  -webkit-text-fill-color: currentColor;
+  background: none;
+}
+body .file-item { color: var(--ui-text); }
+body .file-item:focus-visible { outline-offset: -3px; }
+.device-badge { display: none; }
+body .header-btn, body .btn-home, body .action-btn { border-radius: 8px; }
+body .preset-btn { box-shadow: none; }
+body .drop-zone button.preset-btn { margin-top: 12px; }
+body .brand-title, body .app-title { letter-spacing: -.025em; }

@@ -3,13 +3,11 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Resizer OMEGA - Mobile Edition</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Redimensionner et convertir</title>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-
+    <script src="assets/vendor/jszip.min.js"></script>
+    <script src="assets/vendor/FileSaver.min.js"></script>
     <link rel="icon" id="appIcon" type="image/png" href="icon-dark.png">
     <link rel="apple-touch-icon" href="icon-dark.png">
     <link rel="manifest" id="appManifest" href="manifest-dark.json">
@@ -17,31 +15,31 @@
     <style>
         :root {
             /* THÈME SOMBRE (Défaut) */
-            --bg-body: #09090b;
-            --bg-card: rgba(30, 41, 59, 0.7);
-            --bg-input: rgba(15, 23, 42, 0.6);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --primary: #a855f7;
-            --primary-glow: rgba(168, 85, 247, 0.5);
-            --accent: #2dd4bf;
-            --border: rgba(255, 255, 255, 0.1);
-            --danger: #fb7185;
-            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            --bg-body: #090909;
+            --bg-card: rgba(40, 40, 40,  0.7);
+            --bg-input: rgba(23, 23, 23,  0.6);
+            --text-main: #fafafa;
+            --text-muted: #a1a1a1;
+            --primary: #727272;
+            --primary-glow: rgba(114, 114, 114,  0.5);
+            --accent: #afafaf;
+            --border: rgba(255, 255, 255,  0.1);
+            --danger: #909090;
+            --shadow: 0 8px 32px 0 rgba(0, 0, 0,  0.3);
         }
 
         /* THÈME CLAIR */
         [data-theme="light"] {
-            --bg-body: #e0e7ff;
-            --bg-card: rgba(255, 255, 255, 0.75);
-            --bg-input: rgba(255, 255, 255, 0.9);
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --primary: #6366f1;
-            --primary-glow: rgba(99, 102, 241, 0.4);
-            --accent: #0ea5e9;
-            --border: rgba(0, 0, 0, 0.1);
-            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            --bg-body: #e7e7e7;
+            --bg-card: rgba(255, 255, 255,  0.75);
+            --bg-input: rgba(255, 255, 255,  0.9);
+            --text-main: #282828;
+            --text-muted: #727272;
+            --primary: #6f6f6f;
+            --primary-glow: rgba(111, 111, 111,  0.4);
+            --accent: #8a8a8a;
+            --border: rgba(0, 0, 0,  0.1);
+            --shadow: 0 8px 32px 0 rgba(44, 44, 44,  0.15);
         }
 
         * {
@@ -52,9 +50,7 @@
         body {
             font-family: 'Outfit', system-ui, -apple-system, sans-serif;
             background-color: var(--bg-body);
-            background-image:
-                radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.15), transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(45, 212, 191, 0.15), transparent 25%);
+            background-image: none;
             background-attachment: fixed;
             color: var(--text-main);
             margin: 0;
@@ -87,14 +83,14 @@
         .title-group h1 {
             margin: 0;
             font-size: 2.2rem;
-            background: linear-gradient(135deg, #d8b4fe 0%, #2dd4bf 100%);
+            background: linear-gradient(135deg, #c1c1c1 0%, #afafaf 100%);
             background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             color: transparent;
             font-weight: 800;
             letter-spacing: -1px;
-            filter: drop-shadow(0 0 15px rgba(168, 85, 247, 0.3));
+            filter: drop-shadow(0 0 15px rgba(114, 114, 114,  0.3));
         }
 
         .title-group p {
@@ -112,7 +108,7 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255,  0.05);
             animation: fadeIn 1s ease;
             color: var(--text-muted);
         }
@@ -302,7 +298,7 @@
         .toggle-advanced-btn {
             width: 100%;
             padding: 14px;
-            background: rgba(30, 41, 59, 0.5);
+            background: rgba(40, 40, 40,  0.5);
             border: 1px solid var(--border);
             color: var(--text-muted);
             border-radius: 14px;
@@ -367,12 +363,12 @@
         }
 
         .preview-canvas-wrapper {
-            background-image: repeating-conic-gradient(#222 0% 25%, #333 0% 50%) 50% / 20px 20px;
+            background-image: repeating-conic-gradient(#222222 0% 25%, #333333 0% 50%) 50% / 20px 20px;
             border-radius: 12px;
             display: flex;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 20px 50px rgba(0, 0, 0,  0.5);
             max-width: 100%;
             overflow: hidden;
             border: 2px solid var(--border);
@@ -404,7 +400,7 @@
             border-radius: 24px;
             padding: 50px 20px;
             text-align: center;
-            background: rgba(139, 92, 246, 0.03);
+            background: rgba(113, 113, 113,  0.03);
             transition: all 0.3s ease;
             cursor: pointer;
             position: relative;
@@ -414,14 +410,14 @@
 
         .drop-zone:active {
             transform: scale(0.98);
-            background: rgba(139, 92, 246, 0.1);
+            background: rgba(113, 113, 113,  0.1);
         }
 
         .drop-zone span {
             font-size: 3rem;
             display: block;
             margin-bottom: 15px;
-            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255,  0.3));
             animation: float 3s ease-in-out infinite;
         }
 
@@ -429,12 +425,12 @@
             font-size: 0.8rem;
             color: var(--accent);
             font-weight: 600;
-            background: rgba(45, 212, 191, 0.1);
+            background: rgba(175, 175, 175,  0.1);
             padding: 6px 16px;
             border-radius: 20px;
             display: inline-block;
             margin-top: 15px;
-            border: 1px solid rgba(45, 212, 191, 0.2);
+            border: 1px solid rgba(175, 175, 175,  0.2);
         }
 
         /* GALLERY */
@@ -475,7 +471,7 @@
             width: 100%;
             aspect-ratio: 1/1;
             object-fit: contain;
-            background: repeating-conic-gradient(#333 0% 25%, #222 0% 50%) 50% / 20px 20px;
+            background: repeating-conic-gradient(#333333 0% 25%, #222222 0% 50%) 50% / 20px 20px;
             border-radius: 8px;
         }
 
@@ -494,7 +490,7 @@
             align-items: center;
             justify-content: center;
             font-weight: bold;
-            box-shadow: 0 4px 10px rgba(239, 68, 68, 0.4);
+            box-shadow: 0 4px 10px rgba(104, 104, 104,  0.4);
         }
 
         .image-info {
@@ -515,12 +511,12 @@
             transform: translateX(-50%);
             width: 90%;
             max-width: 500px;
-            background: rgba(15, 23, 42, 0.95);
+            background: rgba(23, 23, 23,  0.95);
             backdrop-filter: blur(20px);
             border: 1px solid var(--border);
             padding: 10px 10px 10px 25px;
             border-radius: 60px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 20px 50px rgba(0, 0, 0,  0.5);
             display: none;
             justify-content: space-between;
             align-items: center;
@@ -529,7 +525,7 @@
         }
 
         .download-btn {
-            background: linear-gradient(135deg, var(--primary), #7c3aed);
+            background: linear-gradient(135deg, var(--primary), #555555);
             color: white;
             border: none;
             padding: 14px 28px;
@@ -582,7 +578,7 @@
                 display: inline-flex;
                 width: 14px;
                 height: 14px;
-                background: rgba(139, 92, 246, 0.2);
+                background: rgba(113, 113, 113,  0.2);
                 color: var(--primary);
                 border-radius: 50%;
                 font-size: 9px;
@@ -601,7 +597,7 @@
                 bottom: 120%;
                 left: 50%;
                 transform: translateX(-50%);
-                background: rgba(0, 0, 0, 0.9);
+                background: rgba(0, 0, 0,  0.9);
                 color: white;
                 padding: 5px 8px;
                 border-radius: 4px;
@@ -676,6 +672,8 @@
             display: none;
         }
     </style>
+    <link rel="stylesheet" href="interface.css">
+    <script src="tool-utils.js"></script>
 </head>
 
 <body data-theme="dark">
@@ -684,34 +682,34 @@
         <header>
             <div class="title-group">
                 <div style="display:flex; align-items:center; gap: 10px; flex-wrap: wrap;">
-                    <a href="index.html" class="header-btn" title="Retour accueil">🏠</a>
-                    <h1>Resizer OMEGA</h1>
+                    <a href="index.html" class="header-btn" title="Retour accueil">⌂</a>
+                    <h1>Redimensionner</h1>
                     <span id="deviceBadge" class="device-badge">Chargement...</span>
                 </div>
                 <p>Outil professionnel de traitement d'images</p>
             </div>
             <div style="display:flex; gap:10px;">
-                <button class="header-btn" id="langBtn" onclick="toggleLanguage()">🇫🇷</button>
-                <button class="header-btn" id="themeBtn" onclick="toggleTheme()" title="Changer le thème">🌙</button>
+                <button class="header-btn" id="langBtn" onclick="toggleLanguage()">FR</button>
+                <button class="header-btn" id="themeBtn" onclick="toggleTheme()" title="Changer le thème">◐</button>
             </div>
         </header>
 
         <div class="presets-bar">
-            <button class="preset-btn" onclick="applyPreset(1080, 1350, 1, 1, 'contain')">📱 Insta Post (4:5)</button>
-            <button class="preset-btn" onclick="applyPreset(1080, 1350, 3, 1, 'cover')">📸 Insta Pano (3x1)</button>
-            <button class="preset-btn" onclick="applyPreset(1080, 1080, 3, 3, 'cover')">🧊 Grille Profil (3x3)</button>
-            <button class="preset-btn" onclick="applyPreset(64, 64, 1, 1, 'contain', 'image/x-icon')">⚡ Favicon
+            <button class="preset-btn" onclick="applyPreset(1080, 1350, 1, 1, 'contain')"> Insta Post (4:5)</button>
+            <button class="preset-btn" onclick="applyPreset(1080, 1350, 3, 1, 'cover')"> Insta Pano (3x1)</button>
+            <button class="preset-btn" onclick="applyPreset(1080, 1080, 3, 3, 'cover')"> Grille Profil (3x3)</button>
+            <button class="preset-btn" onclick="applyPreset(64, 64, 1, 1, 'contain', 'image/x-icon')"> Favicon
                 (64px)</button>
         </div>
 
         <div class="config-grid">
             <div class="config-card">
-                <div class="card-title">📏 Configuration</div>
+                <div class="card-title"> Configuration</div>
                 <div class="input-row" style="margin-bottom:15px; flex-wrap:wrap;">
-                    <button class="preset-btn" onclick="applyPreset(1080, 1920, 'cover')">📱 Story</button>
-                    <button class="preset-btn" onclick="applyPreset(1080, 1080, 'contain')">🟦 Post</button>
-                    <button class="preset-btn" onclick="applyPreset(1200, 675, 'cover')">🐦 Twitter</button>
-                    <button class="preset-btn" onclick="applyPreset(1280, 720, 'cover')">📺 YouTube</button>
+                    <button class="preset-btn" onclick="applyPreset(1080, 1920, 1, 1, 'cover')"> Story</button>
+                    <button class="preset-btn" onclick="applyPreset(1080, 1080, 1, 1, 'contain')"> Post</button>
+                    <button class="preset-btn" onclick="applyPreset(1200, 675, 1, 1, 'cover')"> Twitter</button>
+                    <button class="preset-btn" onclick="applyPreset(1280, 720, 1, 1, 'cover')"> YouTube</button>
                 </div>
                 <div class="input-row">
                     <div class="input-group">
@@ -731,7 +729,7 @@
                             data-tooltip="Découpe l'image en plusieurs morceaux">?</span></label>
                     <select id="cfgSplit" onchange="toggleGridInputs()">
                         <option value="none">Normal (Image entière)</option>
-                        <option value="grid">🔪 Découpage Grille (2x2, 3x3...)</option>
+                        <option value="grid"> Découpage Grille (2x2, 3x3...)</option>
                     </select>
                 </div>
 
@@ -754,13 +752,13 @@
                     <select id="cfgFit">
                         <option value="fill">Étirer (Remplir la case)</option>
                         <option value="cover">Zoomer (Garder proportions)</option>
-                        <option value="contain">Ajuster (Voir tout)</option>
+                        <option value="contain" selected>Ajuster (Voir tout)</option>
                     </select>
                 </div>
             </div>
 
             <div class="config-card">
-                <div class="card-title">💾 Format & Export</div>
+                <div class="card-title">↓ Format & Export</div>
                 <div class="input-group">
                     <label>Format<span class="help-icon" data-tooltip="Type de fichier de sortie">?</span></label>
                     <select id="cfgFormat">
@@ -778,12 +776,12 @@
         </div>
 
         <button id="toggleAdvancedBtn" class="toggle-advanced-btn" onclick="toggleAdvancedMode()">
-            ⚙️ Plus d'options (Filtres, Watermark...)
+            ⚙︎ Plus d'options (Filtres, Watermark...)
         </button>
 
         <div class="config-grid" id="advancedGrid" style="display: none;">
             <div class="config-card">
-                <div class="card-title">🔄 Transformations</div>
+                <div class="card-title">↻ Transformations</div>
                 <div class="input-row">
                     <div class="input-group">
                         <label>Rotation</label>
@@ -806,7 +804,7 @@
             </div>
 
             <div class="config-card">
-                <div class="card-title">🎨 Style & Watermark</div>
+                <div class="card-title"> Style & Watermark</div>
                 <div class="input-group">
                     <label>Arrondi: <span id="radiusVal">0%</span></label>
                     <input type="range" id="cfgRadius" min="0" max="50" value="0">
@@ -847,7 +845,7 @@
         </div>
 
         <div class="config-card">
-            <div class="card-title">🏷️ Nommage</div>
+            <div class="card-title"> Nommage</div>
             <div class="input-group">
                 <label>Préfixe</label>
                 <input type="text" id="cfgPrefix" placeholder="Auto">
@@ -859,7 +857,7 @@
     </div>
 
     <div class="drop-zone" id="dropZone">
-        <span>📂</span>
+        <span>▱</span>
         <p>Glissez vos images ici</p>
         <div class="paste-hint" id="pasteHint">Ou faites Ctrl+V pour coller</div>
         <input type="file" id="fileInput" multiple accept="image/*">
@@ -867,7 +865,7 @@
 
     <div id="previewContainer" class="preview-panel">
         <div class="preview-header">
-            <div style="font-weight:700">👁️ Aperçu (Morceau 1)</div>
+            <div style="font-weight:700"> Aperçu (Morceau 1)</div>
             <div class="preview-tag" id="previewTag">PNG</div>
         </div>
 
@@ -876,8 +874,8 @@
         </div>
 
         <div class="preview-stats">
-            <div class="stat-item">📏 <b><span id="prevDim">1080x1080</span>px</b></div>
-            <div class="stat-item">💾 <b><span id="prevSize">~</span></b> (Estimé)</div>
+            <div class="stat-item"> <b><span id="prevDim">1080x1080</span>px</b></div>
+            <div class="stat-item">↓ <b><span id="prevSize">~</span></b> (Estimé)</div>
         </div>
     </div>
 
@@ -892,53 +890,53 @@
 
     <div class="floating-action" id="actionPanel">
         <span style="color: var(--text-main); font-weight:600" id="countLabel">0 images</span>
-        <button class="download-btn" id="zipBtn" onclick="downloadZip()">⬇️ Télécharger ZIP</button>
+        <button class="download-btn" id="zipBtn" onclick="downloadZip()">↓ Télécharger ZIP</button>
     </div>
 
     <script>
         // --- TRADUCTIONS ---
-        let currentLang = localStorage.getItem('omegaLang') || 'fr';
+        let currentLang = localStorage.getItem('omegaLang') === 'en' ? 'en' : 'fr';
         const translations = {
             fr: {
-                title: "Resizer OMEGA",
+                title: "Redimensionner",
                 subtitle: "Outil professionnel de traitement d'images",
                 loading: "Chargement...",
-                p1080: "📱 Insta Post (4:5)",
-                pPano: "📸 Insta Pano (3x1)",
-                pGrid: "🧊 Grille Profil (3x3)",
-                pFav: "⚡ Favicon (64px)",
-                pOG: "🔗 Open Graph (FB/LI)",
-                pYT: "▶️ YouTube Thumbnail",
-                pStory: "📱 Insta Story (9:16)",
-                pTwitter: "🐦 Twitter Header",
-                cardConfig: "📏 Configuration",
+                p1080: " Insta Post (4:5)",
+                pPano: " Insta Pano (3x1)",
+                pGrid: " Grille Profil (3x3)",
+                pFav: " Favicon (64px)",
+                pOG: " Open Graph (FB/LI)",
+                pYT: "YouTube (16:9)",
+                pStory: " Insta Story (9:16)",
+                pTwitter: "X / Twitter (16:9)",
+                cardConfig: " Configuration",
                 lWidth: "Largeur de SORTIE (px)",
                 lHeight: "Hauteur de SORTIE (px)",
                 lSplit: "Mode de Découpage",
                 oNone: "Normal (Image entière)",
-                oGrid: "🔪 Découpage Grille (2x2, 3x3...)",
+                oGrid: " Découpage Grille (2x2, 3x3...)",
                 lCols: "Nb. Colonnes (Vertical)",
                 lRows: "Nb. Lignes (Horizontal)",
                 lFit: "Ajustement de l'image",
                 oFill: "Étirer (Remplir la case)",
                 oCover: "Zoomer (Garder proportions)",
                 oContain: "Ajuster (Voir tout)",
-                cardFormat: "💾 Format & Export",
+                cardFormat: "↓ Format & Export",
                 lFormat: "Format",
                 oPng: "PNG (Transparence)",
                 oJpg: "JPG (Photos)",
                 oWebp: "WEBP (Web)",
                 oIco: "ICO (Favicon)",
                 lQual: "Qualité:",
-                btnAdv: "⚙️ Plus d'options (Filtres, Watermark...)",
-                btnAdvHide: "🔼 Masquer options",
-                cardTrans: "🔄 Transformations",
+                btnAdv: "⚙︎ Plus d'options (Filtres, Watermark...)",
+                btnAdvHide: "− Masquer options",
+                cardTrans: "↻ Transformations",
                 lRot: "Rotation",
                 lFlip: "Miroir",
                 oFlipNone: "Aucun",
                 oFlipH: "Horizontal ↔️",
                 oFlipV: "Vertical ↕️",
-                cardStyle: "🎨 Style & Watermark",
+                cardStyle: " Style & Watermark",
                 lRad: "Arrondi:",
                 lFilt: "Filtre",
                 oFiltNone: "Aucun",
@@ -954,69 +952,69 @@
                 oWaterTR: "Haut-Droite",
                 oWaterTL: "Haut-Gauche",
                 oWaterCenter: "Centre",
-                cardName: "🏷️ Nommage",
+                cardName: " Nommage",
                 lPref: "Préfixe",
                 pPref: "Auto",
                 exName: "Ex:",
-                dropMain: "📂",
+                dropMain: "▱",
                 dropText: "Glissez vos images ici",
                 dropPaste: "Ou faites Ctrl+V pour coller",
-                prevTitle: "👁️ Aperçu (Morceau 1)",
+                prevTitle: " Aperçu (Morceau 1)",
                 statEst: "(Estimé)",
                 resTitle: "Résultat",
                 fileGen: "fichiers générés",
                 clearAll: "Tout effacer",
-                dlZip: "⬇️ Télécharger ZIP",
-                dlWait: "⏳ Calcul...",
-                dlComp: "📦 Compression...",
-                devAndroid: "Android 🤖",
-                devIOS: "iOS 🍎",
-                devWin: "Windows 💻",
-                devMac: "Mac 🖥️",
+                dlZip: "↓ Télécharger ZIP",
+                dlWait: "… Calcul...",
+                dlComp: "▣ Compression...",
+                devAndroid: "Android ",
+                devIOS: "iOS ",
+                devWin: "Windows ",
+                devMac: "Mac ",
                 devUnknown: "Inconnu ❓",
-                pasteTouch: "👆 Restez appuyé pour coller",
+                pasteTouch: " Restez appuyé pour coller",
                 pasteCmd: "Ou faites <b>Cmd ⌘ + V</b> pour coller"
             },
             en: {
-                title: "Resizer OMEGA",
+                title: "Resize",
                 subtitle: "Professional Image Processing Tool",
                 loading: "Loading...",
-                p1080: "📱 Insta Post (4:5)",
-                pPano: "📸 Insta Pano (3x1)",
-                pGrid: "🧊 Profile Grid (3x3)",
-                pFav: "⚡ Favicon (64px)",
-                pOG: "🔗 Open Graph (FB/LI)",
-                pYT: "▶️ YouTube Thumbnail",
-                pStory: "📱 Insta Story (9:16)",
-                pTwitter: "🐦 Twitter Header",
-                cardConfig: "📏 Configuration",
+                p1080: " Insta Post (4:5)",
+                pPano: " Insta Pano (3x1)",
+                pGrid: " Profile Grid (3x3)",
+                pFav: " Favicon (64px)",
+                pOG: " Open Graph (FB/LI)",
+                pYT: "YouTube (16:9)",
+                pStory: " Insta Story (9:16)",
+                pTwitter: "X / Twitter (16:9)",
+                cardConfig: " Configuration",
                 lWidth: "OUTPUT Width (px)",
                 lHeight: "OUTPUT Height (px)",
                 lSplit: "Splitting Mode",
                 oNone: "Normal (Whole Image)",
-                oGrid: "🔪 Grid Split (2x2, 3x3...)",
+                oGrid: " Grid Split (2x2, 3x3...)",
                 lCols: "Nb. Columns (Vertical)",
                 lRows: "Nb. Rows (Horizontal)",
                 lFit: "Image Fit",
                 oFill: "Stretch (Fill Box)",
                 oCover: "Zoom (Keep Ratios)",
                 oContain: "Fit (See All)",
-                cardFormat: "💾 Format & Export",
+                cardFormat: "↓ Format & Export",
                 lFormat: "Format",
                 oPng: "PNG (Transparency)",
                 oJpg: "JPG (Photos)",
                 oWebp: "WEBP (Web)",
                 oIco: "ICO (Favicon)",
                 lQual: "Quality:",
-                btnAdv: "⚙️ More Options (Filters, Watermark...)",
-                btnAdvHide: "🔼 Hide Options",
-                cardTrans: "🔄 Transformations",
+                btnAdv: "⚙︎ More Options (Filters, Watermark...)",
+                btnAdvHide: "− Hide Options",
+                cardTrans: "↻ Transformations",
                 lRot: "Rotation",
                 lFlip: "Mirror",
                 oFlipNone: "None",
                 oFlipH: "Horizontal ↔️",
                 oFlipV: "Vertical ↕️",
-                cardStyle: "🎨 Style & Watermark",
+                cardStyle: " Style & Watermark",
                 lRad: "Radius:",
                 lFilt: "Filter",
                 oFiltNone: "None",
@@ -1032,40 +1030,40 @@
                 oWaterTR: "Top-Right",
                 oWaterTL: "Top-Left",
                 oWaterCenter: "Center",
-                cardName: "🏷️ Naming",
+                cardName: " Naming",
                 lPref: "Prefix",
                 pPref: "Auto",
                 exName: "Eg:",
-                dropMain: "📂",
+                dropMain: "▱",
                 dropText: "Drop images here",
                 dropPaste: "Or Ctrl+V to paste",
-                prevTitle: "👁️ Preview (Part 1)",
+                prevTitle: " Preview (Part 1)",
                 statEst: "(Estimated)",
                 resTitle: "Result",
                 fileGen: "files generated",
                 clearAll: "Clear All",
-                dlZip: "⬇️ Download ZIP",
-                dlWait: "⏳ Computing...",
-                dlComp: "📦 Zipping...",
-                devAndroid: "Android 🤖",
-                devIOS: "iOS 🍎",
-                devWin: "Windows 💻",
-                devMac: "Mac 🖥️",
+                dlZip: "↓ Download ZIP",
+                dlWait: "… Computing...",
+                dlComp: "▣ Zipping...",
+                devAndroid: "Android ",
+                devIOS: "iOS ",
+                devWin: "Windows ",
+                devMac: "Mac ",
                 devUnknown: "Unknown ❓",
-                pasteTouch: "👆 Long press to paste",
+                pasteTouch: " Long press to paste",
                 pasteCmd: "Or <b>Cmd ⌘ + V</b> to paste"
             }
         };
 
         function toggleLanguage() {
             currentLang = currentLang === 'fr' ? 'en' : 'fr';
-            localStorage.setItem('omegaLang', currentLang);
+            localStorage.setItem('omegaLang', currentLang); localStorage.setItem('studioLang', currentLang); document.documentElement.lang = currentLang;
             updateUI_Lang();
         }
 
         function updateUI_Lang() {
             const t = translations[currentLang];
-            document.getElementById('langBtn').innerText = currentLang === 'fr' ? '🇫🇷' : '🇬🇧';
+            document.getElementById('langBtn').innerText = currentLang === 'fr' ? 'FR' : 'EN';
 
             // Header
             document.querySelector('.title-group h1').innerText = t.title;
@@ -1079,10 +1077,10 @@
             if (presets[1]) presets[1].innerText = t.pPano;
             if (presets[2]) presets[2].innerText = t.pGrid;
             if (presets[3]) presets[3].innerText = t.pFav;
-            if (presets[4]) presets[4].innerText = t.pOG;
-            if (presets[5]) presets[5].innerText = t.pYT;
-            if (presets[6]) presets[6].innerText = t.pStory;
-            if (presets[7]) presets[7].innerText = t.pTwitter;
+            if (presets[4]) presets[4].innerText = t.pStory;
+            if (presets[5]) presets[5].innerText = currentLang === 'fr' ? 'Post carré (1:1)' : 'Square post (1:1)';
+            if (presets[6]) presets[6].innerText = t.pTwitter;
+            if (presets[7]) presets[7].innerText = t.pYT;
 
             // Helper for setting label text relative to input
             const setLabel = (inputInfo, text) => {
@@ -1137,7 +1135,7 @@
             if (grpQual) {
                 const l = grpQual.querySelector('label');
                 const v = document.getElementById('qualityVal').innerText;
-                l.innerHTML = `${t.lQual} <span id="qualityVal">${v}</span>`;
+                l.innerHTML = `${t.lQual} <span id="qualityVal">${ResizerUtils.safeText(v)}</span>`;
             }
 
             // Advanced Button
@@ -1159,7 +1157,7 @@
             if (grpRad) {
                 const l = grpRad.querySelector('label');
                 const v = document.getElementById('radiusVal').innerText;
-                l.innerHTML = `${t.lRad} <span id="radiusVal">${v}</span>`;
+                l.innerHTML = `${t.lRad} <span id="radiusVal">${ResizerUtils.safeText(v)}</span>`;
             }
 
             setLabel('cfgFilter', t.lFilt);
@@ -1190,7 +1188,7 @@
                     const p = card.querySelector('p');
                     if (p) {
                         const v = document.getElementById('previewName').innerText;
-                        p.innerHTML = `${t.exName} <span id="previewName">${v}</span>`;
+                        p.innerHTML = `${t.exName} <span id="previewName">${ResizerUtils.safeText(v)}</span>`;
                     }
                 }
             }
@@ -1209,14 +1207,14 @@
             // Stats
             const statEst = document.getElementById('prevSize');
             if (statEst && statEst.parentElement) {
-                // The structure is <div>💾 <b><span id="prevSize">~</span></b> (Estimé)</div>
+                // The structure is <div>↓ <b><span id="prevSize">~</span></b> (Estimé)</div>
                 // parent is div.stat-item
                 if (statEst.parentElement.parentElement && statEst.parentElement.parentElement.className === 'stat-item') {
                     // Check if it's the second stat item
                     const parent = statEst.parentElement.parentElement;
                     if (parent.innerText.includes('Estimé') || parent.innerText.includes('Estimated')) {
                         const b = parent.querySelector('b');
-                        parent.innerHTML = `💾 ${b.outerHTML} ${t.statEst}`;
+                        parent.innerHTML = `↓ ${b.outerHTML} ${t.statEst}`;
                     }
                 }
             }
@@ -1249,8 +1247,8 @@
             const newTheme = isDark ? 'light' : 'dark';
 
             body.setAttribute('data-theme', newTheme);
-            btn.innerText = isDark ? '☀️' : '🌙';
-            localStorage.setItem('resizerOmegaTheme', newTheme);
+            btn.innerText = isDark ? '☼' : '◐';
+            localStorage.setItem('resizerOmegaTheme', newTheme); localStorage.setItem('omegaHubTheme', newTheme);
             updateFavicon(newTheme);
         }
 
@@ -1262,10 +1260,10 @@
         }
 
         // Init Theme
-        const savedTheme = localStorage.getItem('resizerOmegaTheme');
+        const savedTheme = (localStorage.getItem('omegaHubTheme') || localStorage.getItem('resizerOmegaTheme'));
         if (savedTheme) {
             document.body.setAttribute('data-theme', savedTheme);
-            document.getElementById('themeBtn').innerText = savedTheme === 'light' ? '☀️' : '🌙';
+            document.getElementById('themeBtn').innerText = savedTheme === 'light' ? '☼' : '◐';
             updateFavicon(savedTheme);
         }
 
@@ -1275,6 +1273,7 @@
 
         let sourceFiles = [];
         let processedBlobs = [];
+        let batchRevision = 0;
         let watermarkImg = null; // Global variable for watermark image
 
         const els = {
@@ -1318,11 +1317,11 @@
             const ua = navigator.userAgent;
             const badge = document.getElementById('deviceBadge');
             const hint = document.getElementById('pasteHint');
-            let type = "Inconnu ❓"; let color = "#94a3b8"; let pasteText = "Ou faites <b>Ctrl + V</b> pour coller";
-            if (/Android/i.test(ua)) { type = "Android 🤖"; color = "#10b981"; pasteText = "👆 Restez appuyé pour coller"; }
-            else if (/iPhone|iPad|iPod/i.test(ua)) { type = "iOS 🍎"; color = "#ef4444"; pasteText = "👆 Restez appuyé pour coller"; }
-            else if (/Windows/i.test(ua)) { type = "Windows 💻"; color = "#3b82f6"; }
-            else if (/Macintosh/i.test(ua)) { type = "Mac 🖥️"; color = "#f472b6"; pasteText = "Ou faites <b>Cmd ⌘ + V</b> pour coller"; }
+            let type = "Inconnu ❓"; let color = "#aaa"; let pasteText = "Ou faites <b>Ctrl + V</b> pour coller";
+            if (/Android/i.test(ua)) { type = "Android "; color = "#888888"; pasteText = " Restez appuyé pour coller"; }
+            else if (/iPhone|iPad|iPod/i.test(ua)) { type = "iOS "; color = "#888888"; pasteText = " Restez appuyé pour coller"; }
+            else if (/Windows/i.test(ua)) { type = "Windows "; color = "#888888"; }
+            else if (/Macintosh/i.test(ua)) { type = "Mac "; color = "#888888"; pasteText = "Ou faites <b>Cmd ⌘ + V</b> pour coller"; }
             if (badge) { badge.innerText = type; badge.style.background = `${color}20`; badge.style.borderColor = color; badge.style.color = color; }
             if (hint) { hint.innerHTML = pasteText; }
         }
@@ -1337,7 +1336,6 @@
         function toggleGridInputs() {
             if (els.split.value === 'grid') {
                 els.gridInputs.style.display = 'flex';
-                if (els.fit.value === 'contain') els.fit.value = 'fill';
             } else {
                 els.gridInputs.style.display = 'none';
             }
@@ -1347,10 +1345,10 @@
             const grid = document.getElementById('advancedGrid');
             const btn = document.getElementById('toggleAdvancedBtn');
             if (grid.style.display === 'none') {
-                grid.style.display = 'grid'; btn.innerHTML = '🔼 Masquer options';
+                grid.style.display = 'grid'; btn.innerHTML = '− Masquer options';
                 btn.style.background = 'var(--bg-card)'; btn.style.borderColor = 'var(--primary)';
             } else {
-                grid.style.display = 'none'; btn.innerHTML = '⚙️ Plus d\'options';
+                grid.style.display = 'none'; btn.innerHTML = '⚙︎ Plus d\'options';
                 btn.style.background = ''; btn.style.borderColor = '';
             }
         }
@@ -1391,17 +1389,17 @@
                 els.cols.value = 1; els.rows.value = 1;
             }
             els.fit.value = fitMode;
-            if (fmt) els.format.value = fmt; // Auto-set format if provided
-            toggleGridInputs();
+            els.format.value = fmt || (els.format.value === 'image/x-icon' ? 'image/png' : els.format.value);
+            toggleGridInputs(); updatePreviewName();
             saveSettings(); if (sourceFiles.length > 0) processBatch();
         };
 
         function updatePreviewName() {
             const p = els.prefix.value.trim();
             const s = els.split.value === 'grid' ? `_p1` : '';
-            let ext = els.format.value.split('/')[1].toUpperCase();
+            let ext = (els.format.value.split('/')[1] || 'png').toUpperCase();
             if (ext === 'JPEG') ext = 'JPG'; if (ext === 'X-ICON') ext = 'ICO';
-            els.previewName.innerText = p ? `1_${p}${s}.${ext.toLowerCase()}` : `1_Exemple${s}_${ext}.png`;
+            els.previewName.innerText = p ? `1_${p}${s}.${ext.toLowerCase()}` : `1_Exemple${s}.${ext.toLowerCase()}`;
             els.previewTag.innerText = ext;
         }
 
@@ -1454,10 +1452,16 @@
             // DEBUG LOGS
             console.log("Starting processBatch. Files:", sourceFiles.length);
 
+            const revision = ++batchRevision;
+            const files = sourceFiles.slice();
+            processedBlobs.forEach(item => URL.revokeObjectURL(item.url));
             els.gallery.innerHTML = '';
+            els.livePreviewImg.removeAttribute('src');
             processedBlobs = [];
+            els.actionPanel.style.display = 'none';
             if (sourceFiles.length === 0) {
                 console.log("No source files.");
+                els.livePreviewImg.removeAttribute('src');
                 els.galleryCont.style.display = 'none'; els.previewContainer.style.display = 'none'; els.actionPanel.style.display = 'none';
                 return;
             }
@@ -1466,13 +1470,13 @@
             els.previewContainer.style.display = 'block';
             console.log("Display set to block for previewContainer");
 
-            els.zipBtn.innerText = "⏳ Calcul...";
+            els.zipBtn.innerText = "… Calcul...";
 
             try {
                 const cfg = {
-                    w: parseInt(els.width.value) || 100, h: parseInt(els.height.value) || 100,
+                    w: Number(els.width.value), h: Number(els.height.value),
                     split: els.split.value,
-                    cols: parseInt(els.cols.value) || 1, rows: parseInt(els.rows.value) || 1,
+                    cols: Number(els.cols.value), rows: Number(els.rows.value),
                     fit: els.fit.value, rotate: parseInt(els.rotate.value), flip: els.flip.value,
                     fmt: els.format.value, qual: parseInt(els.quality.value) / 100,
                     radius: parseInt(els.radius.value), filter: els.filter.value,
@@ -1480,18 +1484,20 @@
                     watermarkPos: els.watermarkPos.value
                 };
 
-                console.log("Config used:", cfg);
+                ResizerUtils.validateResize(cfg);
 
 
                 let previewSet = false;
-                for (let i = 0; i < sourceFiles.length; i++) {
-                    const results = await processSingleImage(sourceFiles[i], i, cfg);
+                for (let i = 0; i < files.length; i++) {
+                    if (revision !== batchRevision) return;
+                    const results = await processSingleImage(files[i], i, cfg);
+                    if (revision !== batchRevision) { results.forEach(item => URL.revokeObjectURL(item.url)); return; }
                     results.forEach(res => {
                         processedBlobs.push(res);
                         addCardToGallery(res, processedBlobs.length - 1);
                         if (!previewSet) {
                             els.livePreviewImg.src = res.url;
-                            els.livePreviewImg.style.border = "2px solid #a855f7"; // Flash effect
+                            els.livePreviewImg.style.border = "2px solid var(--ui-line)"; // Flash effect
                             setTimeout(() => els.livePreviewImg.style.border = "none", 300);
 
                             els.prevDim.innerText = `${cfg.w}x${cfg.h}`;
@@ -1503,6 +1509,8 @@
                 }
                 updateUI();
             } catch (err) {
+                if (revision !== batchRevision) return;
+                updateUI();
                 console.error("Batch Error:", err);
                 alert("Erreur: " + err.message);
             }
@@ -1533,10 +1541,6 @@
 
                     img.onload = () => {
                         try {
-                            // FORCE CONTAIN For small icons/favicons to solve user issue
-                            if ((cfg.w <= 128 && cfg.h <= 128) || cfg.fit === 'contain') {
-                                cfg.fit = 'contain';
-                            }
 
                             let tasks = [];
 
@@ -1581,31 +1585,11 @@
                                         if (cfg.flip === 'horizontal') ctx.scale(-1, 1);
                                         if (cfg.flip === 'vertical') ctx.scale(1, -1);
 
-                                        // Default: Fill logic (stretch)
-                                        let dw = cfg.w, dh = cfg.h, dx = 0, dy = 0;
-                                        let srcW = task.srcW, srcH = task.srcH;
-                                        if (cfg.rotate === 90 || cfg.rotate === 270) { [srcW, srcH] = [srcH, srcW]; }
-
-                                        if (cfg.fit === 'contain') {
-                                            // ROBUST CONTAIN MATH
-                                            const scale = Math.min(cfg.w / srcW, cfg.h / srcH);
-                                            dw = srcW * scale;
-                                            dh = srcH * scale;
-                                            dx = (cfg.w - dw) / 2;
-                                            dy = (cfg.h - dh) / 2;
-                                        } else if (cfg.fit === 'cover') {
-                                            // ROBUST COVER MATH
-                                            const scale = Math.max(cfg.w / srcW, cfg.h / srcH);
-                                            dw = srcW * scale;
-                                            dh = srcH * scale;
-                                            dx = (cfg.w - dw) / 2;
-                                            dy = (cfg.h - dh) / 2;
-                                        }
-
-                                        ctx.drawImage(img,
-                                            task.srcX, task.srcY, task.srcW, task.srcH,
-                                            -dw / 2 + (dx - (cfg.w - dw) / 2), -dh / 2 + (dy - (cfg.h - dh) / 2), dw, dh
+                                        const { width: dw, height: dh } = ResizerUtils.fitDimensions(
+                                            task.srcW, task.srcH, cfg.w, cfg.h, cfg.rotate, cfg.fit
                                         );
+                                        ctx.drawImage(img, task.srcX, task.srcY, task.srcW, task.srcH,
+                                            -dw / 2, -dh / 2, dw, dh);
 
                                         ctx.restore();
                                         ctx.filter = 'none';
@@ -1621,6 +1605,7 @@
                                         const isIco = cfg.fmt === 'image/x-icon'; const exportFmt = isIco ? 'image/png' : cfg.fmt;
                                         canvas.toBlob((blob) => {
                                             if (!blob) { subReject(new Error("Canvas toBlob failed")); return; }
+                                            if (!isIco && blob.type !== exportFmt) { subReject(new Error('Format non pris en charge par ce navigateur.')); return; }
                                             let ext = 'png';
                                             if (cfg.fmt === 'image/jpeg') ext = 'jpg';
                                             if (cfg.fmt === 'image/webp') ext = 'webp';
@@ -1629,11 +1614,11 @@
                                             let finalName;
                                             if (cfg.prefix) { finalName = `${index + 1}_${cfg.prefix}${task.suffix}.${ext}`; }
                                             else {
-                                                const rawName = file.name ? file.name.split('.').slice(0, -1).join('.') : 'image';
+                                                const rawName = file.name ? (file.name.replace(/\.[^.]+$/, '') || 'image') : 'image';
                                                 finalName = `${index + 1}_${rawName}${task.suffix}.${ext}`;
                                             }
                                             if (isIco) {
-                                                pngToIco(blob, cfg.w, cfg.h).then(icoBlob => { subResolve({ blob: icoBlob, name: finalName, url: URL.createObjectURL(icoBlob) }); });
+                                                pngToIco(blob, cfg.w, cfg.h).then(icoBlob => { subResolve({ blob: icoBlob, name: finalName, url: URL.createObjectURL(icoBlob) }); }).catch(subReject);
                                             } else {
                                                 subResolve({ blob: blob, name: finalName, url: URL.createObjectURL(blob) });
                                             }
@@ -1687,24 +1672,24 @@
 
         function addCardToGallery(item, index) {
             const div = document.createElement('div'); div.className = 'image-card';
-            div.innerHTML = `<img src="${item.url}" alt="Aperçu"><button class="delete-btn" onclick="removeImage(${index})" title="Supprimer">×</button><div class="image-info">${item.name}</div>`;
+            div.innerHTML = `<img src="${item.url}" alt="Aperçu"><button class="delete-btn" onclick="removeImage(${index})" title="Supprimer">×</button><div class="image-info">${ResizerUtils.safeText(item.name)}</div>`;
             els.gallery.appendChild(div);
         }
-        function removeImage(index) { processedBlobs.splice(index, 1); els.gallery.innerHTML = ''; processedBlobs.forEach((item, idx) => addCardToGallery(item, idx)); updateUI(); }
-        function clearAll() { sourceFiles = []; processBatch(); }
+        function removeImage(index) { const removed = processedBlobs.splice(index, 1)[0]; if (removed) URL.revokeObjectURL(removed.url); els.gallery.innerHTML = ''; processedBlobs.forEach((item, idx) => addCardToGallery(item, idx)); updateUI(); }
+        function clearAll() { sourceFiles = []; els.fileInput.value = ''; processBatch(); }
         function updateUI() {
             const count = processedBlobs.length; els.fileCount.innerText = count;
             if (count > 0) { els.actionPanel.style.display = 'flex'; els.countLabel.innerText = `${count} image${count > 1 ? 's' : ''}`; }
             else { els.actionPanel.style.display = 'none'; }
-            els.zipBtn.innerText = "⬇️ Télécharger ZIP";
+            els.zipBtn.innerText = "↓ Télécharger ZIP";
         }
         function downloadZip() {
             if (processedBlobs.length === 0) return;
             const zip = new JSZip(); const folderName = `Resizer_Images`;
             const imgFolder = zip.folder(folderName);
-            els.zipBtn.innerText = "📦 Compression...";
+            els.zipBtn.innerText = "▣ Compression...";
             processedBlobs.forEach(img => { imgFolder.file(img.name, img.blob); });
-            zip.generateAsync({ type: "blob" }).then(function (content) { saveAs(content, "Resizer_Result.zip"); els.zipBtn.innerText = "⬇️ Télécharger ZIP"; });
+            zip.generateAsync({ type: "blob" }).then(content => saveAs(content, "Resizer_Result.zip")).catch(err => alert(err.message)).finally(() => { els.zipBtn.innerText = "↓ Télécharger ZIP"; });
         }
         function saveSettings() {
             const settings = {
@@ -1717,10 +1702,9 @@
             localStorage.setItem('resizerOmegaConfig', JSON.stringify(settings));
         }
         function loadSettings() {
-            const saved = JSON.parse(localStorage.getItem('resizerOmegaConfig'));
+            const saved = ResizerUtils.readConfig(localStorage, 'resizerOmegaConfig');
             if (saved) {
                 els.width.value = saved.w || 1080; els.height.value = saved.h || 1080;
-                els.split.value = saved.split || 'none';
                 els.split.value = saved.split || 'none';
                 els.cols.value = saved.cols || 2; els.rows.value = saved.rows || 2;
                 els.fit.value = saved.fit || 'contain'; els.rotate.value = saved.rot || 0; // Default to 'contain'

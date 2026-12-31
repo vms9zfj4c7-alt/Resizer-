@@ -4,34 +4,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Décompresseur ZIP - Omega Suite</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <title>Extraire une archive ZIP</title>
+    <script src="assets/vendor/jszip.min.js"></script>
+    <script src="assets/vendor/FileSaver.min.js"></script>
     <link rel="icon" type="image/png" href="icon-dark.png">
     <link rel="manifest" href="manifest-dark.json">
 
     <style>
         :root {
             /* DARK THEME (DEFAULT) */
-            --bg-body: #09090b;
-            --bg-card: #1e293b;
-            --primary: #6366f1;
+            --bg-body: #090909;
+            --bg-card: #282828;
+            --primary: #6f6f6f;
             /* INDIGO for ZIP */
-            --accent: #818cf8;
-            --text: #f8fafc;
-            --border: rgba(255, 255, 255, 0.1);
-            --btn-bg: #1e293b;
+            --accent: #919191;
+            --text: #fafafa;
+            --border: rgba(255, 255, 255,  0.1);
+            --btn-bg: #282828;
         }
 
         [data-theme="light"] {
-            --bg-body: #f1f5f9;
+            --bg-body: #f4f4f4;
             --bg-card: #ffffff;
-            --primary: #4f46e5;
-            --accent: #6366f1;
-            --text: #1e293b;
-            --border: rgba(0, 0, 0, 0.1);
-            --btn-bg: #e2e8f0;
+            --primary: #535353;
+            --accent: #6f6f6f;
+            --text: #282828;
+            --border: rgba(0, 0, 0,  0.1);
+            --btn-bg: #e7e7e7;
         }
 
         body {
@@ -109,7 +108,7 @@
         }
 
         .file-item {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255,  0.05);
             border: 1px solid var(--border);
             border-radius: 8px;
             padding: 10px;
@@ -123,7 +122,7 @@
         }
 
         .file-item:hover {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255,  0.1);
             transform: translateY(-2px);
             border-color: var(--primary);
         }
@@ -213,7 +212,7 @@
         }
 
         .btn-secondary {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255,  0.1);
             color: var(--text);
         }
 
@@ -236,7 +235,7 @@
         .drop-overlay {
             position: absolute;
             inset: 0;
-            background: rgba(99, 102, 241, 0.9);
+            background: rgba(111, 111, 111,  0.9);
             z-index: 100;
             display: none;
             align-items: center;
@@ -250,7 +249,7 @@
         .loading-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0,  0.8);
             z-index: 200;
             display: none;
             align-items: center;
@@ -266,6 +265,8 @@
             font-size: 0.9rem;
         }
     </style>
+    <link rel="stylesheet" href="interface.css">
+    <script src="tool-utils.js"></script>
 </head>
 
 <body>
@@ -276,12 +277,12 @@
 
         <div class="header">
             <div class="header-title-group">
-                <a href="index.html" class="btn-home" title="Retour accueil">🏠</a>
+                <a href="index.html" class="btn-home" title="Retour accueil">⌂</a>
                 <h1 style="font-weight:800; font-size:1.5rem;">Décompresseur ZIP</h1>
             </div>
             <div style="display:flex; gap:10px;">
-                <button class="btn-home" id="langBtn" onclick="toggleLanguage()">🇫🇷</button>
-                <button class="btn-home" id="themeBtn" onclick="toggleTheme()">🌙</button>
+                <button class="btn-home" id="langBtn" onclick="toggleLanguage()">FR</button>
+                <button class="btn-home" id="themeBtn" onclick="toggleTheme()">◐</button>
             </div>
         </div>
 
@@ -289,12 +290,12 @@
             <!-- MAIN AREA -->
             <div class="file-stage" id="fileStage">
                 <div class="empty-state" id="emptyState">
-                    <div style="font-size:4rem; margin-bottom:20px;">📦</div>
+                    <div style="font-size:4rem; margin-bottom:20px;">▣</div>
                     <h2>Glissez votre fichier ZIP ici</h2>
                     <p>ou cliquez pour importer</p>
                 </div>
                 <div class="file-list" id="fileList" style="display:none;"></div>
-                <div class="drop-overlay" id="dropOverlay">📂 Lâchez pour ouvrir</div>
+                <div class="drop-overlay" id="dropOverlay">▱ Lâchez pour ouvrir</div>
             </div>
 
             <!-- SIDEBAR -->
@@ -309,10 +310,10 @@
                 <div class="panel">
                     <div class="panel-title">Actions</div>
                     <button class="btn-action btn-primary" id="btnDownloadAll" onclick="downloadAll()" disabled>
-                        💾 Tout Extraire
+                        ↓ Tout Extraire
                     </button>
                     <button class="btn-action btn-secondary" onclick="resetApp()">
-                        🗑️ Réinitialiser
+                        × Réinitialiser
                     </button>
                 </div>
             </div>
@@ -320,7 +321,7 @@
     </div>
 
     <div class="loading-overlay" id="loader">
-        <div style="font-size:2rem; margin-bottom:10px;">⏳</div>
+        <div style="font-size:2rem; margin-bottom:10px;">…</div>
         <div>Traitement en cours...</div>
     </div>
 
@@ -362,19 +363,22 @@
         document.getElementById('emptyState').addEventListener('click', () => fileInput.click());
         fileInput.addEventListener('change', (e) => {
             if (e.target.files.length > 0) handleFile(e.target.files[0]);
+            e.target.value = '';
         });
 
         async function handleFile(file) {
-            if (file.type !== "application/zip" && !file.name.endsWith('.zip')) {
+            if (file.type !== "application/zip" && !/\.zip$/i.test(file.name)) {
                 alert("Ce n'est pas un fichier ZIP valide !");
                 return;
             }
 
             showLoader(true);
-            archiveName = file.name.replace('.zip', '');
+            const nextArchiveName = file.name.replace(/\.zip$/i, '');
 
             try {
-                currentZip = await JSZip.loadAsync(file);
+                const loaded = await JSZip.loadAsync(file);
+                currentZip = loaded;
+                archiveName = nextArchiveName;
                 zipContent = [];
 
                 // Analyze content
@@ -392,7 +396,7 @@
 
                 renderList();
                 updateInfo(count, (file.size / 1024 / 1024).toFixed(2));
-                document.getElementById('btnDownloadAll').disabled = false;
+                document.getElementById('btnDownloadAll').disabled = zipContent.length === 0;
             } catch (e) {
                 console.error(e);
                 alert("Erreur lors de la lecture du ZIP.");
@@ -415,21 +419,22 @@
             list.style.display = 'grid';
 
             zipContent.forEach(entry => {
-                const div = document.createElement('div');
+                const div = document.createElement('button');
+                div.type = 'button';
                 div.className = 'file-item';
                 div.onclick = () => downloadOne(entry);
 
                 // Determine Icon
-                let icon = '📄';
-                if (entry.name.match(/\.(jpg|jpeg|png|gif|webp)$/i)) icon = '🖼️';
-                else if (entry.name.match(/\.(mp3|wav|ogg)$/i)) icon = '🎵';
-                else if (entry.name.match(/\.(mp4|mov)$/i)) icon = '🎬';
-                else if (entry.name.match(/\.(txt|md|js|html|css|json)$/i)) icon = '📝';
+                let icon = '▤';
+                if (entry.name.match(/\.(jpg|jpeg|png|gif|webp)$/i)) icon = '▧';
+                else if (entry.name.match(/\.(mp3|wav|ogg)$/i)) icon = '♪';
+                else if (entry.name.match(/\.(mp4|mov)$/i)) icon = '▷';
+                else if (entry.name.match(/\.(txt|md|js|html|css|json)$/i)) icon = '▤';
 
                 div.innerHTML = `
-                <div class="download-badge">⬇️</div>
+                <div class="download-badge">↓</div>
                 <div class="file-icon">${icon}</div>
-                <div class="file-name">${entry.name}</div>
+                <div class="file-name">${ResizerUtils.safeText(entry.name)}</div>
             `;
                 list.appendChild(div);
             });
@@ -453,7 +458,7 @@
             // We can only download individual blobs.
             // Let's warn the user.
 
-            if (confirm(`Voulez-vous vraiment tÃ©lÃ©charger ${zipContent.length} fichiers un par un ?\n(Les navigateurs peuvent bloquer les téléchargements multiples)`)) {
+            if (confirm(`Voulez-vous vraiment télécharger ${zipContent.length} fichiers un par un ?\n(Les navigateurs peuvent bloquer les téléchargements multiples)`)) {
                 let delay = 0;
                 for (let entry of zipContent) {
                     setTimeout(() => downloadOne(entry), delay);
@@ -465,7 +470,7 @@
         function updateInfo(count, sizeMB) {
             const div = document.getElementById('archiveInfo');
             div.innerHTML = `
-            <div class="stats-row"><span>Nom:</span> <b>${archiveName}</b></div>
+            <div class="stats-row"><span>Nom:</span> <b>${ResizerUtils.safeText(archiveName)}</b></div>
             <div class="stats-row"><span>Fichiers:</span> <b>${count}</b></div>
             <div class="stats-row"><span>Taille ZIP:</span> <b>${sizeMB} MB</b></div>
         `;
@@ -480,6 +485,7 @@
             document.getElementById('fileList').style.display = 'none';
             document.getElementById('archiveInfo').innerHTML = '<p style="opacity:0.5; font-style:italic;">Aucun fichier chargé</p>';
             document.getElementById('btnDownloadAll').disabled = true;
+            fileInput.value = '';
         }
 
         function showLoader(show) {
@@ -488,7 +494,7 @@
 
         // --- THEME & LANG (Common System) ---
         // Note: We reuse the same logic as other pages for consistency
-        let currentLang = localStorage.getItem('omegaLang') || 'fr';
+        let currentLang = localStorage.getItem('omegaLang') === 'en' ? 'en' : 'fr';
 
         function toggleTheme() {
             const body = document.body;
@@ -496,19 +502,28 @@
             const newTheme = current === 'light' ? 'dark' : 'light';
             if (newTheme === 'light') body.setAttribute('data-theme', 'light');
             else body.removeAttribute('data-theme');
-            document.getElementById('themeBtn').innerText = newTheme === 'light' ? '☀️' : '🌙';
-            localStorage.setItem('resizerOmegaTheme', newTheme);
+            document.getElementById('themeBtn').innerText = newTheme === 'light' ? '☼' : '◐';
+            localStorage.setItem('resizerOmegaTheme', newTheme); localStorage.setItem('omegaHubTheme', newTheme);
             updateFavicon(newTheme);
         }
 
         function toggleLanguage() {
             currentLang = currentLang === 'fr' ? 'en' : 'fr';
-            localStorage.setItem('omegaLang', currentLang);
-            // Implement simple text replace for keys if needed, 
-            // for now just toggle visual button as placeholder or simple reload
-            location.reload();
+            localStorage.setItem('omegaLang', currentLang); localStorage.setItem('studioLang', currentLang); document.documentElement.lang = currentLang;
+            updateLanguage();
         }
 
+        function updateLanguage() {
+            const fr = currentLang !== 'en';
+            document.documentElement.lang = fr ? 'fr' : 'en';
+            document.getElementById('langBtn').textContent = fr ? 'EN' : 'FR';
+            document.querySelector('.header-title-group h1').textContent = fr ? 'Extraire une archive ZIP' : 'Extract a ZIP archive';
+            document.querySelector('#emptyState h2').textContent = fr ? 'Glissez votre fichier ZIP ici' : 'Drop your ZIP file here';
+            document.querySelector('#emptyState p').textContent = fr ? 'ou cliquez pour importer' : 'or click to open';
+            document.querySelectorAll('.panel-title')[0].textContent = fr ? 'Infos archive' : 'Archive information';
+            document.getElementById('btnDownloadAll').textContent = fr ? 'Tout extraire' : 'Extract all';
+            document.querySelector('button[onclick="resetApp()"]').textContent = fr ? 'Réinitialiser' : 'Reset';
+        }
         function updateFavicon(theme) {
             const icon = document.querySelector('link[rel="icon"]');
             if (icon) icon.href = `icon-${theme}.png`;
@@ -516,10 +531,11 @@
 
         // Init
         window.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('resizerOmegaTheme');
+            updateLanguage();
+            const savedTheme = (localStorage.getItem('omegaHubTheme') || localStorage.getItem('resizerOmegaTheme'));
             if (savedTheme) {
                 document.body.setAttribute('data-theme', savedTheme);
-                document.getElementById('themeBtn').innerText = savedTheme === 'light' ? '☀️' : '🌙';
+                document.getElementById('themeBtn').innerText = savedTheme === 'light' ? '☼' : '◐';
                 updateFavicon(savedTheme);
             }
         });

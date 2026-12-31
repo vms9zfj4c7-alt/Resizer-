@@ -3,13 +3,11 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Fusionneur OMEGA - Mobile Edition</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Fusionner des dossiers</title>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-
+    <script src="assets/vendor/jszip.min.js"></script>
+    <script src="assets/vendor/FileSaver.min.js"></script>
     <link rel="icon" id="appIcon" type="image/png" href="icon-dark.png">
     <link rel="apple-touch-icon" href="icon-dark.png">
     <link rel="manifest" id="appManifest" href="manifest-dark.json">
@@ -17,31 +15,31 @@
     <style>
         :root {
             /* THÈME SOMBRE (Défaut) */
-            --bg-body: #09090b;
-            --bg-card: rgba(30, 41, 59, 0.7);
-            --bg-input: rgba(15, 23, 42, 0.6);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --primary: #a855f7;
-            --primary-glow: rgba(168, 85, 247, 0.5);
-            --accent: #2dd4bf;
-            --border: rgba(255, 255, 255, 0.1);
-            --danger: #fb7185;
-            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            --bg-body: #090909;
+            --bg-card: rgba(40, 40, 40,  0.7);
+            --bg-input: rgba(23, 23, 23,  0.6);
+            --text-main: #fafafa;
+            --text-muted: #a1a1a1;
+            --primary: #727272;
+            --primary-glow: rgba(114, 114, 114,  0.5);
+            --accent: #afafaf;
+            --border: rgba(255, 255, 255,  0.1);
+            --danger: #909090;
+            --shadow: 0 8px 32px 0 rgba(0, 0, 0,  0.3);
         }
 
         /* THÈME CLAIR */
         [data-theme="light"] {
-            --bg-body: #e0e7ff;
-            --bg-card: rgba(255, 255, 255, 0.75);
-            --bg-input: rgba(255, 255, 255, 0.9);
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --primary: #6366f1;
-            --primary-glow: rgba(99, 102, 241, 0.4);
-            --accent: #0ea5e9;
-            --border: rgba(0, 0, 0, 0.1);
-            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            --bg-body: #e7e7e7;
+            --bg-card: rgba(255, 255, 255,  0.75);
+            --bg-input: rgba(255, 255, 255,  0.9);
+            --text-main: #282828;
+            --text-muted: #727272;
+            --primary: #6f6f6f;
+            --primary-glow: rgba(111, 111, 111,  0.4);
+            --accent: #8a8a8a;
+            --border: rgba(0, 0, 0,  0.1);
+            --shadow: 0 8px 32px 0 rgba(44, 44, 44,  0.15);
         }
 
         * {
@@ -52,9 +50,7 @@
         body {
             font-family: 'Outfit', system-ui, sans-serif;
             background-color: var(--bg-body);
-            background-image:
-                radial-gradient(circle at 15% 50%, rgba(168, 85, 247, 0.15), transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(45, 212, 191, 0.15), transparent 25%);
+            background-image: none;
             background-attachment: fixed;
             color: var(--text-main);
             margin: 0;
@@ -87,12 +83,12 @@
         .title-group h1 {
             margin: 0;
             font-size: 2rem;
-            background: linear-gradient(135deg, #d8b4fe 0%, #2dd4bf 100%);
+            background: linear-gradient(135deg, #c1c1c1 0%, #afafaf 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             font-weight: 800;
             letter-spacing: -1px;
-            filter: drop-shadow(0 0 15px rgba(168, 85, 247, 0.3));
+            filter: drop-shadow(0 0 15px rgba(114, 114, 114,  0.3));
         }
 
         .title-group p {
@@ -110,7 +106,7 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255,  0.05);
             white-space: nowrap;
             color: var(--text-muted);
         }
@@ -204,7 +200,7 @@
             border-radius: 24px;
             padding: 40px 20px;
             text-align: center;
-            background: rgba(139, 92, 246, 0.03);
+            background: rgba(113, 113, 113,  0.03);
             transition: all 0.3s ease;
             cursor: pointer;
             position: relative;
@@ -215,7 +211,7 @@
 
         .drop-zone:active {
             transform: scale(0.98);
-            background: rgba(139, 92, 246, 0.1);
+            background: rgba(113, 113, 113,  0.1);
         }
 
         .drop-zone span {
@@ -229,12 +225,12 @@
             font-size: 0.8rem;
             color: var(--accent);
             font-weight: 600;
-            background: rgba(45, 212, 191, 0.1);
+            background: rgba(175, 175, 175,  0.1);
             padding: 6px 16px;
             border-radius: 20px;
             display: inline-block;
             margin-top: 15px;
-            border: 1px solid rgba(45, 212, 191, 0.2);
+            border: 1px solid rgba(175, 175, 175,  0.2);
         }
 
         /* FILE LIST */
@@ -281,7 +277,7 @@
 
         .file-item:hover,
         .file-item:active {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255,  0.05);
         }
 
         .tag-type {
@@ -309,7 +305,7 @@
             border: 1px solid var(--border);
             padding: 12px 12px 12px 25px;
             border-radius: 60px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 10px 40px rgba(0, 0, 0,  0.4);
             display: none;
             justify-content: space-between;
             align-items: center;
@@ -328,7 +324,7 @@
         }
 
         .zip-btn {
-            background: linear-gradient(135deg, var(--primary), #7c3aed);
+            background: linear-gradient(135deg, var(--primary), #555555);
             color: white;
             border: none;
             padding: 12px 24px;
@@ -424,6 +420,8 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="interface.css">
+    <script src="tool-utils.js"></script>
 </head>
 
 <body data-theme="dark">
@@ -432,15 +430,15 @@
         <header class="header">
             <div class="title-group">
                 <div style="display:flex; align-items:center; gap: 10px;">
-                    <a href="index.html" class="header-btn" title="Retour accueil">🏠</a>
-                    <h1>Fusionneur OMEGA</h1>
+                    <a href="index.html" class="header-btn" title="Retour accueil">⌂</a>
+                    <h1>Fusionner des dossiers</h1>
                     <span id="deviceBadge" class="device-badge">...</span>
                 </div>
                 <p>Gestionnaire de fichiers avancé</p>
             </div>
             <div style="display:flex; gap:10px;">
-                <button class="header-btn" id="langBtn" onclick="toggleLanguage()">🇫🇷</button>
-                <button class="header-btn" id="themeBtn" onclick="toggleTheme()" title="Changer le thème">🌙</button>
+                <button class="header-btn" id="langBtn" onclick="toggleLanguage()">FR</button>
+                <button class="header-btn" id="themeBtn" onclick="toggleTheme()" title="Changer le thème">◐</button>
             </div>
         </header>
 
@@ -448,7 +446,7 @@
             <div class="control-grid">
 
                 <div>
-                    <div class="section-title">📂 Nommage</div>
+                    <div class="section-title">▱ Nommage</div>
                     <select id="renameMode" class="styled-select" onchange="togglePrefixInput()">
                         <option value="keep">Garder noms originaux</option>
                         <option value="sequence">Numérotation (01, 02...)</option>
@@ -458,17 +456,17 @@
                 </div>
 
                 <div>
-                    <div class="section-title">🛡️ Doublons</div>
+                    <div class="section-title"> Doublons</div>
                     <select id="dedupLevel" class="styled-select" onchange="applyFilters()">
                         <option value="none">Aucun nettoyage</option>
-                        <option value="standard">⚡ Standard (Nom + Taille)</option>
-                        <option value="strict">🔒 Strict (+Date)</option>
-                        <option value="ultra">🛡️ Paranoïaque (Tout)</option>
+                        <option value="standard"> Standard (Nom + Taille)</option>
+                        <option value="strict"> Strict (+Date)</option>
+                        <option value="ultra"> Paranoïaque (Tout)</option>
                     </select>
                 </div>
 
                 <div>
-                    <div class="section-title">⚡ Organisation</div>
+                    <div class="section-title"> Organisation</div>
                     <div style="display:flex; flex-direction:column; gap:10px;">
                         <select id="sortMode" class="styled-select" onchange="applyFilters()">
                             <option value="none">Ordre d'ajout</option>
@@ -496,10 +494,12 @@
         </div>
 
         <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
-            <span>📦</span>
+            <span>▣</span>
             <div style="font-size:1.2rem; font-weight:600;">Glissez vos dossiers ici</div>
             <div id="pasteHint">...</div>
             <input type="file" id="fileInput" webkitdirectory multiple style="display:none">
+            <input type="file" id="individualFiles" multiple style="display:none">
+            <button type="button" class="preset-btn" onclick="event.stopPropagation(); document.getElementById('individualFiles').click()">Choisir des fichiers</button>
         </div>
 
         <div class="file-list-container" id="listContainer">
@@ -515,27 +515,27 @@
     </div>
 
     <div class="action-bar" id="actionBar">
-        <input type="text" id="zipName" class="zip-input" placeholder="Nom du ZIP..." value="Fusion_Omega">
-        <button class="zip-btn" onclick="downloadZip()">⬇️ ZIP</button>
+        <input type="text" id="zipName" class="zip-input" placeholder="Nom du ZIP..." value="Fichiers_fusionnes">
+        <button class="zip-btn" onclick="downloadZip()">↓ ZIP</button>
     </div>
 
     <script>
         // --- TRADUCTIONS ---
-        let currentLang = localStorage.getItem('omegaLang') || 'fr';
+        let currentLang = localStorage.getItem('omegaLang') === 'en' ? 'en' : 'fr';
         const translations = {
             fr: {
-                title: "Fusionneur OMEGA",
+                title: "Fusionner des dossiers",
                 subtitle: "Gestionnaire de fichiers avancé",
-                sectionRename: "📂 Nommage",
+                sectionRename: "▱ Nommage",
                 modeKeep: "Garder noms originaux",
                 modeSeq: "Numérotation (01, 02...)",
                 prefixPlace: "Préfixe (ex: Vacances)",
-                sectionDedup: "🛡️ Doublons",
+                sectionDedup: " Doublons",
                 dedupNone: "Aucun nettoyage",
-                dedupStd: "⚡ Standard (Nom + Taille)",
-                dedupStrict: "🔒 Strict (+Date)",
-                dedupUltra: "🛡️ Paranoïaque (Tout)",
-                sectionOrg: "⚡ Organisation",
+                dedupStd: " Standard (Nom + Taille)",
+                dedupStrict: " Strict (+Date)",
+                dedupUltra: " Paranoïaque (Tout)",
+                sectionOrg: " Organisation",
                 sortAdd: "Ordre d'ajout",
                 sortAZ: "Nom (A-Z)",
                 sortZA: "Nom (Z-A)",
@@ -552,27 +552,27 @@
                 filesReady: "Fichiers prêts",
                 clearAll: "Tout Effacer",
                 zipPlace: "Nom du ZIP...",
-                deviceAndroid: "ANDROID 🤖",
-                deviceIOS: "iOS 🍎",
-                deviceMac: "MAC 🖥️",
-                deviceWin: "WINDOWS 💻",
+                deviceAndroid: "ANDROID ",
+                deviceIOS: "iOS ",
+                deviceMac: "MAC ",
+                deviceWin: "WINDOWS ",
                 deviceUnknown: "INCONNU",
                 actionTouch: "Appuyez pour sélectionner",
                 actionDrag: "Glissez ou Collez"
             },
             en: {
-                title: "Fusion Omega",
+                title: "Merge folders",
                 subtitle: "Advanced File Manager",
-                sectionRename: "📂 Naming",
+                sectionRename: "▱ Naming",
                 modeKeep: "Keep Original Names",
                 modeSeq: "Sequence (01, 02...)",
                 prefixPlace: "Prefix (e.g., Holiday)",
-                sectionDedup: "🛡️ Duplicates",
+                sectionDedup: " Duplicates",
                 dedupNone: "No Cleaning",
-                dedupStd: "⚡ Standard (Name + Size)",
-                dedupStrict: "🔒 Strict (+Date)",
-                dedupUltra: "🛡️ Paranoid (All)",
-                sectionOrg: "⚡ Organization",
+                dedupStd: " Standard (Name + Size)",
+                dedupStrict: " Strict (+Date)",
+                dedupUltra: " Paranoid (All)",
+                sectionOrg: " Organization",
                 sortAdd: "Order Added",
                 sortAZ: "Name (A-Z)",
                 sortZA: "Name (Z-A)",
@@ -589,10 +589,10 @@
                 filesReady: "Files Ready",
                 clearAll: "Clear All",
                 zipPlace: "ZIP Name...",
-                deviceAndroid: "ANDROID 🤖",
-                deviceIOS: "iOS 🍎",
-                deviceMac: "MAC 🖥️",
-                deviceWin: "WINDOWS 💻",
+                deviceAndroid: "ANDROID ",
+                deviceIOS: "iOS ",
+                deviceMac: "MAC ",
+                deviceWin: "WINDOWS ",
                 deviceUnknown: "UNKNOWN",
                 actionTouch: "Tap to select",
                 actionDrag: "Drop or Paste"
@@ -601,13 +601,13 @@
 
         function toggleLanguage() {
             currentLang = currentLang === 'fr' ? 'en' : 'fr';
-            localStorage.setItem('omegaLang', currentLang);
+            localStorage.setItem('omegaLang', currentLang); localStorage.setItem('studioLang', currentLang); document.documentElement.lang = currentLang;
             updateUI();
         }
 
         function updateUI() {
             const t = translations[currentLang];
-            document.getElementById('langBtn').innerText = currentLang === 'fr' ? '🇫🇷' : '🇬🇧';
+            document.getElementById('langBtn').innerText = currentLang === 'fr' ? 'FR' : 'EN';
 
             // Header
             document.querySelector('.title-group h1').innerText = t.title;
@@ -663,8 +663,8 @@
             const newTheme = isDark ? 'light' : 'dark'; // Correct toggle
 
             body.setAttribute('data-theme', newTheme);
-            btn.innerText = isDark ? '☀️' : '🌙'; // If was dark (now light), show sun
-            localStorage.setItem('fusionOmegaTheme', newTheme);
+            btn.innerText = isDark ? '☼' : '◐'; // If was dark (now light), show sun
+            localStorage.setItem('fusionOmegaTheme', newTheme); localStorage.setItem('omegaHubTheme', newTheme);
             updateFavicon(newTheme);
         }
 
@@ -676,10 +676,10 @@
         }
 
         // Init Theme
-        const savedTheme = localStorage.getItem('fusionOmegaTheme');
+        const savedTheme = (localStorage.getItem('omegaHubTheme') || localStorage.getItem('fusionOmegaTheme'));
         if (savedTheme) {
             document.body.setAttribute('data-theme', savedTheme);
-            document.getElementById('themeBtn').innerText = savedTheme === 'light' ? '☀️' : '🌙';
+            document.getElementById('themeBtn').innerText = savedTheme === 'light' ? '☼' : '◐';
             updateFavicon(savedTheme);
         }
 
@@ -697,12 +697,12 @@
             const hint = document.getElementById('pasteHint');
 
             const t = translations[currentLang];
-            let type = t.deviceUnknown, color = "#94a3b8", txt = t.actionDrag;
+            let type = t.deviceUnknown, color = "#aaa", txt = t.actionDrag;
 
-            if (/Android/i.test(ua)) { type = t.deviceAndroid; color = "#10b981"; txt = t.actionTouch; }
-            else if (/iPhone|iPad|iPod/i.test(ua)) { type = t.deviceIOS; color = "#ef4444"; txt = t.actionTouch; }
-            else if (/Macintosh/i.test(ua)) { type = t.deviceMac; color = "#f472b6"; txt = t.actionDrag; }
-            else if (/Windows/i.test(ua)) { type = t.deviceWin; color = "#3b82f6"; txt = t.actionDrag; }
+            if (/Android/i.test(ua)) { type = t.deviceAndroid; color = "#888888"; txt = t.actionTouch; }
+            else if (/iPhone|iPad|iPod/i.test(ua)) { type = t.deviceIOS; color = "#888888"; txt = t.actionTouch; }
+            else if (/Macintosh/i.test(ua)) { type = t.deviceMac; color = "#888888"; txt = t.actionDrag; }
+            else if (/Windows/i.test(ua)) { type = t.deviceWin; color = "#888888"; txt = t.actionDrag; }
 
             if (hint) hint.innerHTML = txt;
             if (badge) {
@@ -728,7 +728,9 @@
         dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.style.borderColor = 'var(--primary)'; });
         dropZone.addEventListener('dragleave', () => { dropZone.style.borderColor = 'var(--border)'; });
         dropZone.addEventListener('drop', (e) => { e.preventDefault(); dropZone.style.borderColor = 'var(--border)'; handleFiles(e.dataTransfer.files); });
-        fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+        fileInput.addEventListener('change', (e) => { handleFiles(Array.from(e.target.files)); e.target.value = ''; });
+        document.getElementById('individualFiles').addEventListener('click', e => e.stopPropagation());
+        document.getElementById('individualFiles').addEventListener('change', e => { handleFiles(Array.from(e.target.files)); e.target.value = ''; });
 
         document.addEventListener('paste', (e) => {
             const items = (e.clipboardData || e.originalEvent.clipboardData).items;
@@ -743,15 +745,16 @@
             // Show loading if massive amount
             const dropText = document.querySelector('.drop-zone div[style*="font-size:1.2rem"]');
             const originalText = dropText.innerText;
-            if (files.length > 500) dropText.innerText = "⏳ Chargement...";
+            if (files.length > 500) dropText.innerText = "… Chargement...";
 
             const newFiles = [];
             // Batch process input files to avoid UI freeze on 10k+ files
             const BATCH_SIZE = 500;
+            const allFiles = Array.from(files);
             for (let i = 0; i < files.length; i += BATCH_SIZE) {
-                const chunk = Array.from(files).slice(i, i + BATCH_SIZE);
+                const chunk = allFiles.slice(i, i + BATCH_SIZE);
                 chunk.forEach(f => {
-                    if (!f.name.startsWith('.') && f.name !== "Thumbs.db") {
+                    if (f && !f.name.startsWith('.') && f.name !== "Thumbs.db") {
                         newFiles.push(f);
                     }
                 });
@@ -773,7 +776,7 @@
             // Use simple timeout to allow UI update before heavy lifting
             await new Promise(r => setTimeout(r, 10));
 
-            let list = rawFiles;
+            let list = rawFiles.slice();
 
             // 1. FILTER
             if (typeFilter !== 'all') {
@@ -837,8 +840,8 @@
 
                     div.innerHTML = `
                         <div style="display:flex; align-items:center; overflow:hidden;">
-                            <span class="tag-type">${ext}</span>
-                            <span style="font-size:0.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--text-main);">${file.name}</span>
+                            <span class="tag-type">${ResizerUtils.safeText(ext)}</span>
+                            <span style="font-size:0.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--text-main);">${ResizerUtils.safeText(file.name)}</span>
                         </div>
                         <div style="font-size:0.8rem; color:var(--text-muted); min-width:60px; text-align:right;">
                             ${formatBytes(file.size)}
@@ -873,18 +876,18 @@
             const sizeInGB = totalBytes / (1024 * 1024 * 1024);
 
             if (sizeInGB > 1.8) {
-                const proceed = confirm(`⚠️ ATTENTION ⚠️\n\nVous essayez de créer un ZIP de ${(sizeInGB).toFixed(2)} Go en UN SEUL fichier.\nCela risque de faire planter le navigateur.\n\nVoulez-vous quand même essayer ?`);
+                const proceed = confirm(`! ATTENTION !\n\nVous essayez de créer un ZIP de ${(sizeInGB).toFixed(2)} Go en UN SEUL fichier.\nCela risque de faire planter le navigateur.\n\nVoulez-vous quand même essayer ?`);
                 if (!proceed) return;
             }
 
             const zip = new JSZip();
             const mode = document.getElementById('renameMode').value;
             const prefix = document.getElementById('filePrefix').value.trim() || "Fichier";
-            const zipName = document.getElementById('zipName').value.trim() || "Fusion_Omega";
+            const zipName = document.getElementById('zipName').value.trim() || "Fichiers_fusionnes";
             const btn = document.querySelector('.zip-btn');
-            const originalText = "⬇️ ZIP";
+            const originalText = "↓ ZIP";
 
-            btn.innerHTML = "⏳ 0%";
+            btn.innerHTML = "… 0%";
 
             try {
                 // Add files to ZIP
@@ -919,11 +922,11 @@
 
                     // Progress (0-50%)
                     const progress = Math.round(((i + chunk.length) / total) * 50);
-                    btn.innerHTML = `⏳ ${progress}%`;
+                    btn.innerHTML = `… ${progress}%`;
                     await new Promise(r => setTimeout(r, 0));
                 }
 
-                btn.innerText = "⏳ Construction...";
+                btn.innerText = "… Construction...";
                 await new Promise(r => setTimeout(r, 50));
 
                 // Generate Async
@@ -932,11 +935,11 @@
                     compression: "STORE",
                     onUpdate: function (metadata) {
                         const progress = 50 + Math.round(metadata.percent * 0.5);
-                        btn.innerHTML = `⏳ ${progress}%`;
+                        btn.innerHTML = `… ${progress}%`;
                     }
                 });
 
-                btn.innerHTML = "⏳ 100%";
+                btn.innerHTML = "… 100%";
                 await new Promise(r => setTimeout(r, 200));
 
                 saveAs(content, zipName + ".zip");
